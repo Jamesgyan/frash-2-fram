@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- PRIMARY BRAND COLORS -->
+    <color name="primary_green">#1E8E4E</color>
+    <color name="primary_green_dark">#16693A</color>
+    <color name="green_primary">#1E8E4E</color>
+    <color name="green_light">#E9F5EE</color>
+
+    <!-- MATERIAL REQUIRED -->
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#018786</color>
+
+    <!-- BACKGROUND -->
+    <color name="background_light">#FFFFFF</color>
+    <color name="background_dark">#121212</color>
+
+    <!-- TEXT -->
+    <color name="text_primary">#1F1F1F</color>
+    <color name="text_secondary">#6F6F6F</color>
+
+    <!-- BASIC COLORS (REQUIRED BY ANDROID) -->
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="gray">#9E9E9E</color>
+
+    <!-- UI -->
+    <color name="divider">#E0E0E0</color>
+
+    <!-- BOTTOM NAV -->
+    <color name="bottom_nav_bg">#FFFFFF</color>
+    <color name="bottom_nav_item">#9E9E9E</color>
+    <color name="bottom_nav_item_selected">#1E8E4E</color>
+
+
+</resources>

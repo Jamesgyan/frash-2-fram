@@ -1,0 +1,81 @@
+app/
+├── manifests/
+│   └── AndroidManifest.xml
+│
+├── kotlin-java/
+│   └── com.example.client_app_20/
+│
+│       ├── activities/
+│       │   ├── LoginActivity.java
+│       │   ├── MainActivity.java
+│       │   ├── OtpActivity.java
+│       │   ├── ProfileDetailsActivity.java
+│       │   ├── ShopDetailsActivity.java
+│       │   └── SplashActivity.java
+│       │
+│       ├── adapters/
+│       │   ├── CartAdapter.java
+│       │   ├── OrdersAdapter.java
+│       │   └── ProductAdapter.java
+│       │
+│       ├── db/
+│       │   ├── AppDatabase.java
+│       │   ├── CartDao.java
+│       │   ├── OrderDao.java
+│       │   ├── OrderItemDao.java
+│       │   ├── ProductDao.java
+│       │   └── UserDao.java
+│       │
+│       ├── fragments/
+│       │   ├── CartFragment.java
+│       │   ├── InvoiceFragment.java
+│       │   ├── OrdersFragment.java   ✅
+│       │   ├── PaymentFragment.java
+│       │   ├── ProfileFragment.java
+│       │   └── ShopFragment.java
+│       │
+│       ├── models/
+│       │   ├── CartItem.java
+│       │   ├── Order.java             ✅
+│       │   ├── OrderItem.java
+│       │   ├── Product.java
+│       │   ├── Shop.java
+│       │   └── User.java
+│       │
+│       └── utils/
+│           ├── Constants.java
+│           └── SessionManager.java
+│
+├── res/
+│   ├── layout/
+│   │   ├── activity_login.xml
+│   │   ├── activity_main.xml
+│   │   ├── activity_otp.xml
+│   │   ├── activity_profile_details.xml
+│   │   ├── activity_shop_details.xml
+│   │   ├── activity_splash.xml
+│   │   ├── fragment_cart.xml
+│   │   ├── fragment_invoice.xml
+│   │   ├── fragment_orders.xml      ✅
+│   │   ├── fragment_payment.xml
+│   │   ├── fragment_profile.xml
+│   │   ├── fragment_shop.xml
+│   │   ├── item_cart.xml
+│   │   ├── item_order.xml            ✅
+│   │   └── item_product.xml
+│   │
+│   ├── menu/
+│   │   └── bottom_navigation_menu.xml
+│   │
+│   ├── drawable/
+│   │   ├── ic_arrow_right.xml
+│   │   ├── ic_orders.png
+│   │   ├── ic_profile.png
+│   │   ├── ic_shop.png
+│   │   └── (backgrounds, shapes, images…)
+│   │
+│   └── values/
+│       ├── colors.xml
+│       ├── strings.xml
+│       ├── styles.xml
+│       └── themes.xml

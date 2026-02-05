@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/background_light"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Logo"
+            android:textColor="@color/green_primary"
+            android:textStyle="bold|italic"
+            android:textSize="18sp"
+            android:layout_marginBottom="24dp" />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="32dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/ivProfilePhoto"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
+                android:src="@drawable/ic_profile_placeholder"
+                android:scaleType="centerCrop"
+                android:contentDescription="Profile photo"
+                app:shapeAppearanceOverlay="@style/CircleImage" />
+
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/btnEditProfile"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_alignBottom="@id/ivProfilePhoto"
+                android:layout_alignEnd="@id/ivProfilePhoto"
+                android:src="@drawable/ic_edit"
+                android:contentDescription="Edit profile photo"
+                app:tint="@android:color/white"
+                app:backgroundTint="@color/primary_green"
+                app:fabCustomSize="32dp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_toEndOf="@id/ivProfilePhoto"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="16dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/hello"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@color/text_primary" />
+
+                <TextView
+                    android:id="@+id/tvMobile"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="9874600283"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="4dp" />
+
+                <TextView
+                    android:id="@+id/tvShopName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Shop name"
+                    android:textColor="@color/text_secondary"
+                    android:layout_marginTop="2dp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="@string/support"
+            android:textSize="16sp"
+            android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:id="@+id/layoutCall"
+            style="@style/ProfileRow">
+
+            <ImageView
+                style="@style/ProfileIcon"
+                android:src="@drawable/ic_call" />
+
+            <TextView
+                style="@style/ProfileText"
+                android:text="Call +91 9874556300"
+                android:textColor="@color/text_primary" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/layoutMessage"
+            style="@style/ProfileRow">
+
+            <ImageView
+                style="@style/ProfileIcon"
+                android:src="@drawable/ic_message" />
+
+            <TextView
+                style="@style/ProfileText"
+                android:text="Message +91 9874556300"
+                android:textColor="@color/text_primary" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/SectionTitle"
+            android:text="@string/settings"
+            android:textSize="16sp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout style="@style/ProfileRow">
+
+            <ImageView
+                style="@style/ProfileIcon"
+                android:src="@drawable/ic_notification" />
+
+            <TextView
+                style="@style/ProfileText"
+                android:text="@string/notification"
+                android:textColor="@color/text_primary"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchNotification"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:thumbTint="@color/primary_green" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/ProfileRow">
+
+            <ImageView
+                style="@style/ProfileIcon"
+                android:src="@drawable/ic_palette" />
+
+            <TextView
+                style="@style/ProfileText"
+                android:text="@string/dark_mode"
+                android:textColor="@color/text_primary"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+
+            <androidx.appcompat.widget.SwitchCompat
+                android:id="@+id/switchDarkMode"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:thumbTint="@color/primary_green" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:background="@color/divider"
+            android:layout_marginVertical="24dp" />
+
+        <LinearLayout
+            android:id="@+id/btnLogout"
+            style="@style/ProfileRow">
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:src="@drawable/ic_logout"
+                app:tint="#C62828" />
+
+            <TextView
+                android:text="@string/logout"
+                android:textStyle="bold"
+                android:textColor="#C62828"
+                android:layout_marginStart="12dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>
