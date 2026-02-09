@@ -7,8 +7,8 @@ import androidx.room.PrimaryKey;
 @Entity(tableName = "products")
 public class Product {
 
-    @PrimaryKey(autoGenerate = true)
-    public int id;
+    @PrimaryKey
+    public int id; // server id
 
     public String name;
     public String description;
@@ -16,22 +16,21 @@ public class Product {
     @ColumnInfo(name = "price_per_kg")
     public double pricePerKg;
 
-    @ColumnInfo(name = "image_res_id")
-    public int imageResId;
-
-    // ✅ MIN BOX QUANTITY (1 box minimum)
     @ColumnInfo(name = "min_quantity")
     public int minQuantity;
 
-    @ColumnInfo(name = "is_available")
-    public boolean isAvailable;
+    @ColumnInfo(name = "image_url")
+    public String imageUrl;
 
+    @ColumnInfo(name = "about")
     public String about;
+
+    @ColumnInfo(name = "benefits")
     public String benefits;
+
+    @ColumnInfo(name = "storage")
     public String storage;
 
-    public Product() {
-        minQuantity = 1;     // ✅ CORRECT
-        isAvailable = true;
-    }
+    @ColumnInfo(name = "is_available")
+    public boolean isAvailable;
 }

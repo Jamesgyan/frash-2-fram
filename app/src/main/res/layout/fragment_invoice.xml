@@ -38,7 +38,6 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text=""
                 android:gravity="end" />
         </LinearLayout>
 
@@ -61,7 +60,6 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text=""
                 android:gravity="end" />
         </LinearLayout>
 
@@ -84,7 +82,6 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text=""
                 android:gravity="end" />
         </LinearLayout>
 
@@ -107,7 +104,6 @@
             android:id="@+id/tvItemList"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text=""
             android:layout_marginBottom="16dp" />
 
         <View
@@ -116,7 +112,7 @@
             android:background="@color/gray"
             android:layout_marginVertical="8dp" />
 
-        <!-- TOTAL -->
+        <!-- SUBTOTAL -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -127,15 +123,14 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text="Total Amount:"
+                android:text="Subtotal:"
                 android:textStyle="bold" />
 
             <TextView
-                android:id="@+id/tvTotalAmount"
+                android:id="@+id/tvSubtotal"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text=""
                 android:gravity="end" />
         </LinearLayout>
 
@@ -158,7 +153,6 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text=""
                 android:gravity="end" />
         </LinearLayout>
 
@@ -181,7 +175,6 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text=""
                 android:gravity="end" />
         </LinearLayout>
 
@@ -211,7 +204,6 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:text=""
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:gravity="end" />

@@ -7,6 +7,7 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.client_app_20.R;
@@ -27,21 +28,16 @@ public class OrdersAdapter
     private final List<Order> orders = new ArrayList<>();
     private final OrderActionListener listener;
 
-    public OrdersAdapter(List<Order> initial, OrderActionListener listener) {
+    public OrdersAdapter(List<Order> initial,
+                         OrderActionListener listener) {
         if (initial != null) orders.addAll(initial);
         this.listener = listener;
-        setHasStableIds(true);
     }
 
     public void updateOrders(List<Order> newOrders) {
         orders.clear();
         if (newOrders != null) orders.addAll(newOrders);
         notifyDataSetChanged();
-    }
-
-    @Override
-    public long getItemId(int position) {
-        return orders.get(position).id;
     }
 
     @NonNull
@@ -60,17 +56,47 @@ public class OrdersAdapter
             @NonNull OrderVH holder,
             int position
     ) {
+        if (position < 0 || position >= orders.size()) return;
+
         Order order = orders.get(position);
 
-        // ✅ Correct display logic
+        // ===== ORDER ID =====
         String displayId = order.serverOrderId > 0
                 ? "ORD-" + order.serverOrderId
                 : "ORD-" + order.id;
 
         holder.tvOrderId.setText(displayId);
-        holder.tvOrderStatus.setText(order.status);
+
+        // ===== STATUS =====
+        String status = order.status != null ? order.status : "Processing";
+        holder.tvOrderStatus.setText(status);
+
+        int color;
+        switch (status.toLowerCase()) {
+            case "paid":
+                color = ContextCompat.getColor(
+                        holder.itemView.getContext(),
+                        R.color.primary_green
+                );
+                break;
+            case "failed":
+                color = ContextCompat.getColor(
+                        holder.itemView.getContext(),
+                        android.R.color.holo_red_dark
+                );
+                break;
+            default:
+                color = ContextCompat.getColor(
+                        holder.itemView.getContext(),
+                        android.R.color.holo_orange_dark
+                );
+        }
+        holder.tvOrderStatus.setTextColor(color);
+
+        // ===== AMOUNT =====
         holder.tvAmount.setText("₹" + (int) order.totalAmount);
 
+        // ===== VIEW INVOICE =====
         holder.btnViewInvoice.setOnClickListener(v -> {
             int pos = holder.getAdapterPosition();
             if (pos != RecyclerView.NO_POSITION && listener != null) {
@@ -78,6 +104,7 @@ public class OrdersAdapter
             }
         });
 
+        // ===== DOWNLOAD INVOICE =====
         holder.btnDownload.setOnClickListener(v -> {
             int pos = holder.getAdapterPosition();
             if (pos != RecyclerView.NO_POSITION && listener != null) {
@@ -91,6 +118,8 @@ public class OrdersAdapter
         return orders.size();
     }
 
+    // ================= VIEW HOLDER =================
+
     static class OrderVH extends RecyclerView.ViewHolder {
 
         TextView tvOrderId, tvOrderStatus, tvAmount;
@@ -99,9 +128,11 @@ public class OrdersAdapter
 
         OrderVH(@NonNull View itemView) {
             super(itemView);
+
             tvOrderId = itemView.findViewById(R.id.tvOrderId);
             tvOrderStatus = itemView.findViewById(R.id.tvOrderStatus);
             tvAmount = itemView.findViewById(R.id.tvAmount);
+
             btnViewInvoice = itemView.findViewById(R.id.btnViewInvoice);
             btnDownload = itemView.findViewById(R.id.btnDownload);
         }

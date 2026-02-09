@@ -5,12 +5,10 @@ plugins {
 }
 
 android {
-    // MUST match your actual package folders
     namespace = "com.example.client_app_20"
     compileSdk = 34
 
     defaultConfig {
-        // Play Store unique ID (GOOD PRACTICE)
         applicationId = "com.farm2store.client"
         minSdk = 23
         targetSdk = 34
@@ -20,7 +18,6 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // Room schema (avoids warnings)
         javaCompileOptions {
             annotationProcessorOptions {
                 arguments["room.schemaLocation"] =
@@ -31,7 +28,6 @@ android {
 
     buildTypes {
         release {
-            // REQUIRED for Play Store
             isMinifyEnabled = true
             isShrinkResources = true
 
@@ -71,22 +67,21 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
 
     /* =========================
-       Material Design
+       Material
        ========================= */
     implementation("com.google.android.material:material:1.12.0")
 
     /* =========================
-       Navigation Component
+       Navigation
        ========================= */
     implementation(libs.androidx.navigation.fragment)
     implementation(libs.androidx.navigation.ui)
 
     /* =========================
-       Room Database
+       Room DB
        ========================= */
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
-    implementation(libs.volley)
     kapt(libs.androidx.room.compiler)
 
     /* =========================
@@ -96,21 +91,31 @@ dependencies {
     implementation(libs.androidx.lifecycle.livedata.ktx)
 
     /* =========================
-       Utilities
+       Networking
        ========================= */
-    implementation(libs.gson)
-    implementation(libs.circleimageview)
     implementation("com.android.volley:volley:1.2.1")
 
     implementation("com.squareup.retrofit2:retrofit:2.9.0")
     implementation("com.squareup.retrofit2:converter-gson:2.9.0")
+    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
+
+    /* =========================
+       Image Loading (REQUIRED)
+       ========================= */
+    implementation("com.github.bumptech.glide:glide:4.16.0")
+    kapt("com.github.bumptech.glide:compiler:4.16.0")
+
+    /* =========================
+       UI Utilities
+       ========================= */
+    implementation(libs.gson)
+    implementation(libs.circleimageview)
     implementation("com.ncorti:slidetoact:0.9.0")
 
     /* =========================
        Socket.IO
        ========================= */
     implementation("io.socket:socket.io-client:2.0.1") {
-        // Prevent duplicate org.json crash
         exclude(group = "org.json", module = "json")
     }
 
@@ -120,7 +125,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
-    implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 
-
+    implementation("com.razorpay:checkout:1.6.33")
 }

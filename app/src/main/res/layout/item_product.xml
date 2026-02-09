@@ -29,7 +29,7 @@
                 android:layout_height="match_parent"
                 android:scaleType="centerCrop"
                 android:contentDescription="@string/product_image"
-                android:src="@drawable/banana1" />
+                android:src="@drawable/ic_placeholder" />
         </androidx.cardview.widget.CardView>
 
         <LinearLayout

@@ -12,35 +12,15 @@ import java.util.List;
 @Dao
 public interface OrderDao {
 
+    // ================= INSERT =================
+
     @Insert
     long insert(Order order);
 
+    // ================= UPDATE =================
+
     @Update
     void update(Order order);
-
-    @Query("SELECT * FROM orders WHERE id = :orderId LIMIT 1")
-    Order getOrderById(long orderId);
-
-    @Query("SELECT * FROM orders ORDER BY created_at DESC")
-    List<Order> getAllOrders();
-
-    @Query("""
-        SELECT * FROM orders
-        WHERE user_id = :userId
-        ORDER BY created_at DESC
-    """)
-    List<Order> getOrdersByUserId(int userId);
-
-    @Query("UPDATE orders SET total_weight = :weight WHERE id = :id")
-    void updateTotalWeight(long id, double weight);
-
-    // ⭐ REQUIRED FOR SYNC MANAGER
-    @Query("""
-        SELECT * FROM orders
-        WHERE synced = 0 AND user_id = :userId
-        ORDER BY created_at ASC
-    """)
-    List<Order> getUnsyncedOrdersForUser(int userId);
 
     @Query("""
         UPDATE orders
@@ -49,6 +29,39 @@ public interface OrderDao {
         WHERE id = :localId
     """)
     void markOrderAsSynced(long localId, long serverId);
+
+    @Query("UPDATE orders SET total_weight = :weight WHERE id = :id")
+    void updateTotalWeight(long id, double weight);
+
+    // ================= READ =================
+
+    @Query("SELECT * FROM orders WHERE id = :orderId LIMIT 1")
+    Order getOrderById(long orderId);
+
+    @Query("""
+        SELECT * FROM orders
+        WHERE user_id = :userId
+        ORDER BY created_at DESC
+    """)
+    List<Order> getOrdersByUserId(int userId);
+
+    @Query("""
+        SELECT * FROM orders
+        WHERE synced = 0 AND user_id = :userId
+        ORDER BY created_at ASC
+    """)
+    List<Order> getUnsyncedOrdersForUser(int userId);
+
+    @Query("""
+    SELECT * FROM orders
+    WHERE user_id = :userId
+    AND created_at BETWEEN :from AND :to
+    ORDER BY created_at DESC
+""")
+    List<Order> getOrdersByDateRange(int userId, long from, long to);
+
+
+    // ================= DELETE =================
 
     @Query("DELETE FROM orders")
     void deleteAll();

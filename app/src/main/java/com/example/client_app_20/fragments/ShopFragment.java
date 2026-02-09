@@ -1,5 +1,6 @@
 package com.example.client_app_20.fragments;
 
+import android.annotation.SuppressLint;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -20,13 +21,22 @@ import com.example.client_app_20.db.CartDao;
 import com.example.client_app_20.db.ProductDao;
 import com.example.client_app_20.models.CartItem;
 import com.example.client_app_20.models.Product;
+import com.example.client_app_20.network.ApiClient;
+import com.example.client_app_20.network.ApiService;
 import com.example.client_app_20.utils.SessionManager;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+
+import retrofit2.Call;
+import retrofit2.Callback;
+import retrofit2.Response;
 
 public class ShopFragment extends Fragment
         implements ProductAdapter.OnProductQuantityChangeListener {
+
+    private static final int KG_PER_BOX = 15;
 
     private RecyclerView recyclerView;
     private ProductAdapter productAdapter;
@@ -37,7 +47,7 @@ public class ShopFragment extends Fragment
     private TextView tvCartSummary;
     private TextView tvHelloUser;
 
-    private static final int KG_PER_BOX = 15;
+    private SessionManager session;
 
     @Override
     public View onCreateView(
@@ -47,62 +57,120 @@ public class ShopFragment extends Fragment
     ) {
         View view = inflater.inflate(R.layout.fragment_shop, container, false);
 
+        // Views
         recyclerView = view.findViewById(R.id.recyclerView);
-        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
-
         cartBar = view.findViewById(R.id.cartBar);
         tvCartSummary = view.findViewById(R.id.tvCartSummary);
         tvHelloUser = view.findViewById(R.id.tvHelloUser);
 
+        recyclerView.setLayoutManager(new LinearLayoutManager(requireContext()));
+
+        // Session
+        session = new SessionManager(requireContext());
+
+        // DB
         AppDatabase db = AppDatabase.getInstance(requireContext());
         productDao = db.productDao();
         cartDao = db.cartDao();
 
+        // Adapter
         productAdapter = new ProductAdapter(new ArrayList<>(), this);
         recyclerView.setAdapter(productAdapter);
 
         cartBar.setOnClickListener(v -> openCart());
 
         loadProducts();
-        syncAdapterWithCart();
-        updateCartBar();
-        updateHelloUser();
 
         return view;
     }
 
-    // ================= HELLO USER =================
+    /* ================= HELLO USER ================= */
 
     private void updateHelloUser() {
-        SessionManager session = new SessionManager(requireContext());
+
         String name = session.getName();
-        if (name != null && !name.isEmpty()) {
-            tvHelloUser.setText("Hello " + name);
+        String mobile = session.getMobileNumber();
+
+        String displayName;
+
+        if (name != null && !name.trim().isEmpty()) {
+            displayName = name;
+        } else if (mobile != null && !mobile.trim().isEmpty()) {
+            displayName = mobile;
         } else {
-            tvHelloUser.setText("Hello");
+            displayName = "Customer";
         }
+
+        tvHelloUser.setText("Hello " + displayName);
     }
 
-    // ================= PRODUCTS =================
+    /* ================= LOAD PRODUCTS ================= */
 
     private void loadProducts() {
-        AppDatabase.getExecutor().execute(() -> {
 
-            if (productDao.getCount() == 0) {
-                seedProducts();
+        ApiService api =
+                ApiClient.getClient(requireContext()).create(ApiService.class);
+
+        api.getProductList().enqueue(new Callback<Map<String, Object>>() {
+
+            @Override
+            public void onResponse(
+                    Call<Map<String, Object>> call,
+                    Response<Map<String, Object>> response
+            ) {
+
+                if (!response.isSuccessful()
+                        || response.body() == null
+                        || !Boolean.TRUE.equals(response.body().get("success"))) {
+                    return;
+                }
+
+                List<Map<String, Object>> data =
+                        (List<Map<String, Object>>) response.body().get("data");
+
+                AppDatabase.getExecutor().execute(() -> {
+
+                    productDao.deleteAll();
+
+                    for (Map<String, Object> m : data) {
+
+                        Product p = new Product();
+                        p.id = ((Number) m.get("id")).intValue();
+                        p.name = (String) m.get("name");
+                        p.description = (String) m.get("description");
+                        p.pricePerKg =
+                                ((Number) m.get("price_per_kg")).doubleValue();
+                        p.minQuantity =
+                                ((Number) m.get("min_quantity")).intValue();
+                        p.imageUrl = (String) m.get("image_url");
+                        p.about = (String) m.get("about");
+                        p.benefits = (String) m.get("benefits");
+                        p.storage = (String) m.get("storage");
+                        p.isAvailable =
+                                ((Number) m.get("is_available")).intValue() == 1;
+
+                        productDao.insert(p);
+                    }
+
+                    List<Product> products = productDao.getAllProducts();
+
+                    if (!isAdded()) return;
+
+                    requireActivity().runOnUiThread(() -> {
+                        productAdapter.updateProducts(products);
+                        syncAdapterWithCart();
+                        updateCartBar();
+                    });
+                });
             }
 
-            List<Product> products = productDao.getAllProducts();
-
-            if (!isAdded()) return;
-
-            requireActivity().runOnUiThread(() ->
-                    productAdapter.updateProducts(products)
-            );
+            @Override
+            public void onFailure(Call<Map<String, Object>> call, Throwable t) {
+            }
         });
     }
 
-    // ================= CART LOGIC =================
+    /* ================= CART EVENTS ================= */
 
     @Override
     public void onQuantityChanged(Product product, int newQuantity) {
@@ -138,6 +206,8 @@ public class ShopFragment extends Fragment
         });
     }
 
+    /* ================= CART SYNC ================= */
+
     private void syncAdapterWithCart() {
         AppDatabase.getExecutor().execute(() -> {
 
@@ -155,6 +225,9 @@ public class ShopFragment extends Fragment
         });
     }
 
+    /* ================= CART BAR ================= */
+
+    @SuppressLint("SetTextI18n")
     private void updateCartBar() {
 
         AppDatabase.getExecutor().execute(() -> {
@@ -163,7 +236,7 @@ public class ShopFragment extends Fragment
 
             int totalBoxes = 0;
             int totalKg = 0;
-            int totalAmount = 0;
+            double totalAmount = 0;
 
             if (cartItems != null) {
                 for (CartItem item : cartItems) {
@@ -172,7 +245,7 @@ public class ShopFragment extends Fragment
 
                     int boxes = item.quantity;
                     int kg = boxes * KG_PER_BOX;
-                    int amount = kg * (int) product.pricePerKg;
+                    double amount = kg * product.pricePerKg;
 
                     totalBoxes += boxes;
                     totalKg += kg;
@@ -182,7 +255,7 @@ public class ShopFragment extends Fragment
 
             int fBoxes = totalBoxes;
             int fKg = totalKg;
-            int fAmount = totalAmount;
+            int fAmount = (int) totalAmount;
 
             if (!isAdded()) return;
 
@@ -201,6 +274,8 @@ public class ShopFragment extends Fragment
         });
     }
 
+    /* ================= NAV ================= */
+
     private void openCart() {
         requireActivity()
                 .getSupportFragmentManager()
@@ -210,24 +285,7 @@ public class ShopFragment extends Fragment
                 .commit();
     }
 
-    // ================= SEED =================
-
-    private void seedProducts() {
-        Product p1 = new Product();
-        p1.name = "Raw Banana";
-        p1.description = "Wholesale: 1 box = 15kg";
-        p1.pricePerKg = 24;
-        p1.imageResId = R.drawable.banana1;
-
-        Product p2 = new Product();
-        p2.name = "Green Banana";
-        p2.description = "Wholesale pricing";
-        p2.pricePerKg = 30;
-        p2.imageResId = R.drawable.banana2;
-
-        productDao.insert(p1);
-        productDao.insert(p2);
-    }
+    /* ================= LIFECYCLE ================= */
 
     @Override
     public void onResume() {
@@ -237,7 +295,7 @@ public class ShopFragment extends Fragment
             ((MainActivity) getActivity()).showBottomNavigation(true);
         }
 
-        updateHelloUser();
+        updateHelloUser();   // 🔥 ALWAYS refresh
         syncAdapterWithCart();
         updateCartBar();
     }

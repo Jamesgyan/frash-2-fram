@@ -10,7 +10,6 @@ public class Order {
     @PrimaryKey(autoGenerate = true)
     public long id;
 
-    // Server order id from PHP
     @ColumnInfo(name = "server_order_id")
     public long serverOrderId = 0;
 
@@ -26,9 +25,6 @@ public class Order {
     @ColumnInfo(name = "packaging_charge")
     public double packagingCharge;
 
-    @ColumnInfo(name = "other_charge")
-    public double otherCharge;
-
     @ColumnInfo(name = "total_amount")
     public double totalAmount;
 
@@ -36,10 +32,10 @@ public class Order {
     public double totalWeight;
 
     @ColumnInfo(name = "payment_method")
-    public String paymentMethod;
+    public String paymentMethod = "Online";
 
     @ColumnInfo(name = "status")
-    public String status;
+    public String status = "Paid";
 
     @ColumnInfo(name = "created_at")
     public long createdAt = System.currentTimeMillis();

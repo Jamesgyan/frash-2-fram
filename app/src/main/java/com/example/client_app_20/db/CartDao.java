@@ -17,21 +17,30 @@ public interface CartDao {
        INSERT / UPDATE
        ========================= */
 
-    // ✅ SAFE INSERT (prevents crash on duplicate)
+    // ✅ Safe insert or replace
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertOrReplace(CartItem cartItem);
 
-    // ✏️ Update full item
+    // ✏️ Update whole item
     @Update
     void update(CartItem cartItem);
 
-    // 🔁 ATOMIC quantity update
+    // 🔥 Atomic quantity set (no race condition)
     @Query("""
         UPDATE cart_items
-        SET quantity = quantity + :delta
+        SET quantity = :quantity
         WHERE product_id = :productId
     """)
+    void setQuantity(int productId, int quantity);
+
+    // 🔥 Atomic increment/decrement
+    @Query("""
+    UPDATE cart_items
+    SET quantity = MAX(quantity + :delta, 0)
+    WHERE product_id = :productId
+""")
     void incrementQuantity(int productId, int delta);
+
 
     /* =========================
        DELETE
@@ -40,19 +49,29 @@ public interface CartDao {
     @Query("DELETE FROM cart_items WHERE product_id = :productId")
     void deleteByProductId(int productId);
 
+    // ✅ Used after successful order
     @Query("DELETE FROM cart_items")
     void clearCart();
+
 
     /* =========================
        READ
        ========================= */
 
-    // ✅ ALWAYS returns non-null list
-    @Query("SELECT * FROM cart_items ORDER BY id DESC")
+    // ✅ Always safe list, newest first
+    @Query("""
+        SELECT * FROM cart_items
+        ORDER BY id DESC
+    """)
     List<CartItem> getAllItems();
 
-    @Query("SELECT * FROM cart_items WHERE product_id = :productId LIMIT 1")
+    @Query("""
+        SELECT * FROM cart_items
+        WHERE product_id = :productId
+        LIMIT 1
+    """)
     CartItem getCartItemByProductId(int productId);
+
 
     /* =========================
        SUMMARY
@@ -63,4 +82,5 @@ public interface CartDao {
 
     @Query("SELECT COUNT(*) FROM cart_items")
     int getItemCount();
+
 }

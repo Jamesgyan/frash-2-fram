@@ -1,7 +1,6 @@
 package com.example.client_app_20.adapters;
 
 import android.annotation.SuppressLint;
-import android.os.Build;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,8 +12,10 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.bumptech.glide.Glide;
 import com.example.client_app_20.R;
 import com.example.client_app_20.models.Product;
+import com.example.client_app_20.utils.Constants;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 
 import java.util.HashMap;
@@ -30,7 +31,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.VH> {
     private final List<Product> products;
     private final OnProductQuantityChangeListener listener;
 
-    // ✅ quantity synced from DB
+    // 🔥 Synced with DB from fragment
     private final Map<Integer, Integer> quantityMap = new HashMap<>();
 
     public ProductAdapter(
@@ -41,17 +42,22 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.VH> {
         this.listener = listener;
     }
 
-    // ✅ Update product list safely
     public void updateProducts(List<Product> newProducts) {
         products.clear();
         products.addAll(newProducts);
         notifyDataSetChanged();
     }
 
-    // ✅ Sync quantity from fragment
+    // 🔥 Refresh only affected row
     public void setProductQuantity(int productId, int quantity) {
         quantityMap.put(productId, quantity);
-        notifyDataSetChanged();
+
+        for (int i = 0; i < products.size(); i++) {
+            if (products.get(i).id == productId) {
+                notifyItemChanged(i);
+                break;
+            }
+        }
     }
 
     @NonNull
@@ -65,17 +71,30 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.VH> {
     @SuppressLint("SetTextI18n")
     @Override
     public void onBindViewHolder(@NonNull VH h, int position) {
+
+        if (position < 0 || position >= products.size()) return;
+
         Product p = products.get(position);
 
         h.tvName.setText(p.name);
         h.tvDesc.setText(p.description);
         h.tvPrice.setText("₹" + p.pricePerKg + "/kg");
-        h.ivProduct.setImageResource(p.imageResId);
 
-        int qty = 0;
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            qty = quantityMap.getOrDefault(p.id, 0);
+        // ✅ FIX: Build FULL IMAGE URL safely
+        String imageUrl = p.imageUrl;
+        if (imageUrl != null && !imageUrl.startsWith("http")) {
+            imageUrl = Constants.PHP_BASE_URL + imageUrl;
         }
+
+        Glide.with(h.itemView.getContext())
+                .load(imageUrl)
+                .placeholder(R.drawable.ic_placeholder)
+                .error(R.drawable.ic_placeholder)
+                .into(h.ivProduct);
+
+        int qty = quantityMap.containsKey(p.id)
+                ? quantityMap.get(p.id)
+                : 0;
 
         if (qty == 0) {
             h.layoutAdd.setVisibility(View.VISIBLE);
@@ -86,33 +105,43 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.VH> {
             h.tvQty.setText(qty + " BOX");
         }
 
-        // ➕ ADD
-        h.layoutAdd.setOnClickListener(v ->
-                listener.onQuantityChanged(p, p.minQuantity)
-        );
+        int minQty = p.minQuantity > 0 ? p.minQuantity : 1;
 
-        // ➕ PLUS (always read latest value)
+        // ===== ADD =====
+        h.layoutAdd.setOnClickListener(v -> {
+            int pos = h.getAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION || listener == null) return;
+            listener.onQuantityChanged(p, minQty);
+        });
+
+        // ===== PLUS =====
         h.btnPlus.setOnClickListener(v -> {
-            int currentQty = 0;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                currentQty = quantityMap.getOrDefault(p.id, 0);
-            }
+            int pos = h.getAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION || listener == null) return;
+
+            int currentQty = quantityMap.containsKey(p.id)
+                    ? quantityMap.get(p.id)
+                    : 0;
             listener.onQuantityChanged(p, currentQty + 1);
         });
 
-        // ➖ MINUS (safe)
+        // ===== MINUS =====
         h.btnMinus.setOnClickListener(v -> {
-            int currentQty = 0;
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-                currentQty = quantityMap.getOrDefault(p.id, 0);
-            }
-            if (currentQty <= p.minQuantity) {
+            int pos = h.getAdapterPosition();
+            if (pos == RecyclerView.NO_POSITION || listener == null) return;
+
+            int currentQty = quantityMap.containsKey(p.id)
+                    ? quantityMap.get(p.id)
+                    : 0;
+
+            if (currentQty <= minQty) {
                 listener.onQuantityChanged(p, 0);
             } else {
                 listener.onQuantityChanged(p, currentQty - 1);
             }
         });
 
+        // ===== INFO =====
         h.btnInfo.setOnClickListener(v -> showProductInfo(h.itemView, p));
     }
 
@@ -135,6 +164,7 @@ public class ProductAdapter extends RecyclerView.Adapter<ProductAdapter.VH> {
     }
 
     // ================= VIEW HOLDER =================
+
     static class VH extends RecyclerView.ViewHolder {
 
         ImageView ivProduct, btnInfo;

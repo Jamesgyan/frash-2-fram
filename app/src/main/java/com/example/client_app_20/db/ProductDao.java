@@ -13,27 +13,43 @@ import java.util.List;
 @Dao
 public interface ProductDao {
 
-    // Safe insert (prevents crash on duplicate)
+    /* =========================
+       INSERT / UPDATE
+       ========================= */
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insert(Product product);
 
-    // Optional bulk insert for future use
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void insertAll(List<Product> products);
 
     @Update
     void update(Product product);
 
-    @Query("SELECT * FROM products")
+    /* =========================
+       READ
+       ========================= */
+
+    @Query("SELECT * FROM products ORDER BY id ASC")
     List<Product> getAllProducts();
 
-    @Query("SELECT * FROM products WHERE is_available = 1")
+    @Query(
+            "SELECT * FROM products " +
+                    "WHERE is_available = 1 " +
+                    "ORDER BY id ASC"
+    )
     List<Product> getAllAvailableProducts();
 
     @Query("SELECT * FROM products WHERE id = :id LIMIT 1")
     Product getProductById(int id);
 
-    // Used in ShopFragment to seed data safely
+    /* =========================
+       UTIL / SAFETY
+       ========================= */
+
     @Query("SELECT COUNT(*) FROM products")
     int getCount();
+
+    @Query("DELETE FROM products")
+    void deleteAll();
 }

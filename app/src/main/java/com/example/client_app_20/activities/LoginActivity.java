@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.client_app_20.R;
 import com.example.client_app_20.network.ApiClient;
 import com.example.client_app_20.network.ApiService;
+import com.example.client_app_20.utils.SessionManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,10 +23,21 @@ public class LoginActivity extends AppCompatActivity {
 
     private EditText etMobile;
     private boolean isLoading = false;
+    private SessionManager session;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+
+        session = new SessionManager(this);
+
+        // ✅ If already logged in, go to splash to decide flow
+        if (session.isLoggedIn()) {
+            startActivity(new Intent(this, SplashActivity.class));
+            finish();
+            return;
+        }
+
         setContentView(R.layout.activity_login);
 
         etMobile = findViewById(R.id.etMobile);
@@ -50,7 +62,8 @@ public class LoginActivity extends AppCompatActivity {
         body.put("phone", mobile);
         body.put("role", "client");
 
-        ApiService api = ApiClient.getClient().create(ApiService.class);
+        // ✅ Updated ApiClient usage
+        ApiService api = ApiClient.getClient(this).create(ApiService.class);
 
         api.sendOtp(body).enqueue(new Callback<Map<String, Object>>() {
 
@@ -77,8 +90,10 @@ public class LoginActivity extends AppCompatActivity {
                 if (success) {
                     Intent i = new Intent(LoginActivity.this, OtpActivity.class);
                     i.putExtra("MOBILE_NUMBER", mobile);
+                    i.putExtra("ROLE", "client");   // 🔥 VERY IMPORTANT
                     startActivity(i);
-                } else {
+                }
+                else {
                     Toast.makeText(LoginActivity.this,
                             message,
                             Toast.LENGTH_SHORT).show();

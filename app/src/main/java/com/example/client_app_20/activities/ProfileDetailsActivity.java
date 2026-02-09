@@ -4,6 +4,7 @@ import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
+import android.graphics.ImageDecoder;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -45,16 +46,18 @@ public class ProfileDetailsActivity extends AppCompatActivity {
                     new ActivityResultContracts.StartActivityForResult(),
                     result -> {
                         if (result.getResultCode() == RESULT_OK &&
-                                result.getData() != null) {
+                                result.getData() != null &&
+                                result.getData().getData() != null) {
 
                             selectedImageUri = result.getData().getData();
                             ivProfilePhoto.setImageURI(selectedImageUri);
 
-                            // Persist permission
-                            getContentResolver().takePersistableUriPermission(
-                                    selectedImageUri,
-                                    Intent.FLAG_GRANT_READ_URI_PERMISSION
-                            );
+                            try {
+                                getContentResolver().takePersistableUriPermission(
+                                        selectedImageUri,
+                                        Intent.FLAG_GRANT_READ_URI_PERMISSION
+                                );
+                            } catch (Exception ignored) {}
                         }
                     });
 
@@ -65,12 +68,6 @@ public class ProfileDetailsActivity extends AppCompatActivity {
 
         session = new SessionManager(this);
 
-        if (!session.isLoggedIn()) {
-            startActivity(new Intent(this, LoginActivity.class));
-            finish();
-            return;
-        }
-
         etName = findViewById(R.id.etName);
         etEmail = findViewById(R.id.etEmail);
         ivProfilePhoto = findViewById(R.id.ivProfilePhoto);
@@ -79,6 +76,8 @@ public class ProfileDetailsActivity extends AppCompatActivity {
         ivProfilePhoto.setOnClickListener(v -> openImagePicker());
         btnNext.setOnClickListener(v -> saveProfileAndContinue());
     }
+
+    /* ================= SAVE PROFILE ================= */
 
     private void saveProfileAndContinue() {
 
@@ -94,40 +93,60 @@ public class ProfileDetailsActivity extends AppCompatActivity {
 
         isSaving = true;
 
-        Map<String, Object> body = new HashMap<>();
-        body.put("user_id", session.getUserId());
-        body.put("name", name);
-        body.put("email", email);
+        Map<String, String> fields = new HashMap<>();
+        fields.put("name", name);
+        fields.put("email", email);
 
         try {
             if (selectedImageUri != null) {
-                Bitmap bmp = MediaStore.Images.Media.getBitmap(
-                        getContentResolver(), selectedImageUri);
+
+                Bitmap bitmap;
+
+                if (Build.VERSION.SDK_INT >= 28) {
+                    ImageDecoder.Source source =
+                            ImageDecoder.createSource(
+                                    getContentResolver(), selectedImageUri);
+                    bitmap = ImageDecoder.decodeBitmap(source);
+                } else {
+                    bitmap = MediaStore.Images.Media
+                            .getBitmap(getContentResolver(), selectedImageUri);
+                }
 
                 ByteArrayOutputStream baos = new ByteArrayOutputStream();
-                bmp.compress(Bitmap.CompressFormat.JPEG, 70, baos);
+                bitmap.compress(Bitmap.CompressFormat.JPEG, 70, baos);
 
-                String base64Image = Base64.encodeToString(
-                        baos.toByteArray(), Base64.NO_WRAP);
+                String base64Image =
+                        Base64.encodeToString(
+                                baos.toByteArray(), Base64.NO_WRAP);
 
-                body.put("photo", base64Image);
+                fields.put("photo", base64Image);
             }
         } catch (Exception e) {
             e.printStackTrace();
+            Toast.makeText(this,
+                    "Image processing failed",
+                    Toast.LENGTH_SHORT).show();
+            isSaving = false;
+            return;
         }
 
-        ApiService api = ApiClient.getClient().create(ApiService.class);
+        ApiService api = ApiClient.getClient(this).create(ApiService.class);
 
-        api.updateProfile(body).enqueue(new Callback<Map<String, Object>>() {
+        api.updateProfile(fields).enqueue(new Callback<Map<String, Object>>() {
             @Override
-            public void onResponse(Call<Map<String, Object>> call,
-                                   Response<Map<String, Object>> response) {
+            public void onResponse(
+                    Call<Map<String, Object>> call,
+                    Response<Map<String, Object>> response) {
 
                 isSaving = false;
 
-                if (!response.isSuccessful()) {
+                if (!response.isSuccessful()
+                        || response.body() == null
+                        || !Boolean.TRUE.equals(response.body().get("success"))) {
+
                     Toast.makeText(ProfileDetailsActivity.this,
-                            "Profile save failed", Toast.LENGTH_SHORT).show();
+                            "Profile save failed",
+                            Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -151,10 +170,13 @@ public class ProfileDetailsActivity extends AppCompatActivity {
             public void onFailure(Call<Map<String, Object>> call, Throwable t) {
                 isSaving = false;
                 Toast.makeText(ProfileDetailsActivity.this,
-                        "Network error", Toast.LENGTH_SHORT).show();
+                        "Network error",
+                        Toast.LENGTH_SHORT).show();
             }
         });
     }
+
+    /* ================= IMAGE PICK ================= */
 
     private void openImagePicker() {
 
@@ -167,32 +189,31 @@ public class ProfileDetailsActivity extends AppCompatActivity {
         intent.addCategory(Intent.CATEGORY_OPENABLE);
         intent.setType("image/*");
 
+        // 🔥 REQUIRED FLAGS
+        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        intent.addFlags(Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+
         imagePicker.launch(intent);
     }
 
     private boolean hasPermission() {
         if (Build.VERSION.SDK_INT >= 33) {
-            return ContextCompat.checkSelfPermission(this,
-                    Manifest.permission.READ_MEDIA_IMAGES)
-                    == PackageManager.PERMISSION_GRANTED;
-        } else {
-            return ContextCompat.checkSelfPermission(this,
-                    Manifest.permission.READ_EXTERNAL_STORAGE)
+            return ContextCompat.checkSelfPermission(
+                    this, Manifest.permission.READ_MEDIA_IMAGES)
                     == PackageManager.PERMISSION_GRANTED;
         }
+        return ContextCompat.checkSelfPermission(
+                this, Manifest.permission.READ_EXTERNAL_STORAGE)
+                == PackageManager.PERMISSION_GRANTED;
     }
 
     private void requestPermission() {
         if (Build.VERSION.SDK_INT >= 33) {
             requestPermissions(
-                    new String[]{Manifest.permission.READ_MEDIA_IMAGES},
-                    101
-            );
+                    new String[]{Manifest.permission.READ_MEDIA_IMAGES}, 101);
         } else {
             requestPermissions(
-                    new String[]{Manifest.permission.READ_EXTERNAL_STORAGE},
-                    101
-            );
+                    new String[]{Manifest.permission.READ_EXTERNAL_STORAGE}, 101);
         }
     }
 

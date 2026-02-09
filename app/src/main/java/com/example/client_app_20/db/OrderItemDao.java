@@ -13,28 +13,38 @@ import java.util.List;
 public interface OrderItemDao {
 
     /* =========================
-       INSERT
+       INSERT (FK SAFE)
        ========================= */
 
-    // Safe insert (prevents duplicate crash)
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    // 🔥 NEVER use REPLACE with foreign keys
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     void insert(OrderItem item);
 
-    // Bulk insert (faster & safer)
-    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    @Insert(onConflict = OnConflictStrategy.ABORT)
     void insertAll(List<OrderItem> items);
+
 
     /* =========================
        READ
        ========================= */
 
-    // Use LONG (matches Order.id)
-    @Query("SELECT * FROM order_items WHERE order_id = :orderId")
+    @Query("""
+        SELECT * FROM order_items
+        WHERE order_id = :orderId
+        ORDER BY id ASC
+    """)
     List<OrderItem> getOrderItemsByOrderId(long orderId);
+
+    @Query("SELECT * FROM order_items")
+    List<OrderItem> getAllItems();
+
 
     /* =========================
        DELETE
        ========================= */
+
+    @Query("DELETE FROM order_items WHERE order_id = :orderId")
+    void deleteItemsByOrderId(long orderId);
 
     @Query("DELETE FROM order_items")
     void deleteAll();

@@ -22,6 +22,7 @@ public class VerificationPendingActivity extends AppCompatActivity {
 
     private final Handler handler = new Handler(Looper.getMainLooper());
     private SessionManager session;
+    private boolean polling = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,52 +30,77 @@ public class VerificationPendingActivity extends AppCompatActivity {
         setContentView(R.layout.activity_verification_pending);
 
         session = new SessionManager(this);
-        startPolling();
+
+        // Safety only — NEVER redirect to profile/shop from here
+        if (!session.isLoggedIn()) {
+            go(LoginActivity.class);
+            return;
+        }
     }
 
-    private void startPolling() {
-        handler.postDelayed(this::checkStatus, 4000);
+    @Override
+    protected void onStart() {
+        super.onStart();
+        polling = true;
+        poll();
     }
 
-    private void checkStatus() {
+    @Override
+    protected void onStop() {
+        super.onStop();
+        polling = false;
+        handler.removeCallbacksAndMessages(null);
+    }
 
-        ApiService api = ApiClient.getClient().create(ApiService.class);
+    // ======================================================
+
+    private void poll() {
+
+        if (!polling) return;
+
+        ApiService api = ApiClient.getClient(this)
+                .create(ApiService.class);
 
         api.checkClientStatus().enqueue(new Callback<Map<String, String>>() {
+
             @Override
             public void onResponse(Call<Map<String, String>> call,
                                    Response<Map<String, String>> response) {
 
+                if (!polling) return;
+
                 if (!response.isSuccessful() || response.body() == null) {
-                    startPolling();
+                    retry();
                     return;
                 }
 
-                String status = response.body().get("status");
+                Map<String, String> res = response.body();
 
-                if ("approved".equals(status)) {
-                    session.setApproved(true);
+                boolean approved =
+                        "1".equals(res.get("approved"));
+
+                // 🔥 Only thing that matters here
+                session.setApproved(approved);
+
+                if (approved) {
                     go(MainActivity.class);
-                    return;
+                } else {
+                    retry();
                 }
-
-                if ("rejected".equals(status)) {
-                    session.logout();
-                    go(LoginActivity.class);
-                    return;
-                }
-
-                startPolling(); // still pending
             }
 
             @Override
             public void onFailure(Call<Map<String, String>> call, Throwable t) {
-                startPolling();
+                retry();
             }
         });
     }
 
-    private void go(Class<?> c){
+    private void retry() {
+        handler.postDelayed(this::poll, 5000);
+    }
+
+    private void go(Class<?> c) {
         Intent i = new Intent(this, c);
         i.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(i);

@@ -1,13 +1,18 @@
 package com.example.client_app_20.models;
 
-import androidx.room.Entity;
-import androidx.room.PrimaryKey;
 import androidx.room.ColumnInfo;
+import androidx.room.Entity;
+import androidx.room.Index;
+import androidx.room.PrimaryKey;
 
-@Entity(tableName = "shops")
+@Entity(
+        tableName = "shops",
+        indices = {@Index("user_id")}
+)
 public class Shop {
 
     @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "id")
     public int id;
 
     @ColumnInfo(name = "user_id")
@@ -34,9 +39,11 @@ public class Shop {
     @ColumnInfo(name = "full_address")
     public String fullAddress;
 
+    // Stored as JSON array string
     @ColumnInfo(name = "shop_images")
-    public String shopImages; // JSON array
+    public String shopImages;
 
+    // stored as INTEGER 0/1
     @ColumnInfo(name = "is_verified")
     public boolean isVerified;
 

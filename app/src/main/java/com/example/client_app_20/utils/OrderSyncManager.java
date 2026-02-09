@@ -2,6 +2,7 @@ package com.example.client_app_20.utils;
 
 import android.util.Log;
 
+import com.example.client_app_20.App;
 import com.example.client_app_20.db.AppDatabase;
 import com.example.client_app_20.models.Order;
 import com.example.client_app_20.models.OrderItem;
@@ -11,8 +12,8 @@ import org.json.JSONObject;
 
 import java.util.List;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-import io.socket.client.Socket;
 import okhttp3.MediaType;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
@@ -22,7 +23,8 @@ import okhttp3.Response;
 public class OrderSyncManager {
 
     private static final String TAG = "OrderSyncManager";
-    private static boolean isSyncing = false;
+
+    private static final AtomicBoolean isSyncing = new AtomicBoolean(false);
 
     private static final OkHttpClient client = new OkHttpClient.Builder()
             .connectTimeout(20, TimeUnit.SECONDS)
@@ -32,78 +34,126 @@ public class OrderSyncManager {
 
     public static void syncOrders(AppDatabase db, int userId) {
 
-        if (isSyncing) return;
-        isSyncing = true;
+        if (!isSyncing.compareAndSet(false, true)) {
+            Log.d(TAG, "Sync already running");
+            return;
+        }
 
         AppDatabase.getExecutor().execute(() -> {
+
             try {
-                List<Order> orders = db.orderDao().getUnsyncedOrdersForUser(userId);
+
+                SessionManager session = new SessionManager(App.get());
+                String token = session.getToken();
+
+                if (token == null || token.isEmpty()) {
+                    Log.e(TAG, "Token missing");
+                    return;
+                }
+
+                List<Order> orders =
+                        db.orderDao().getUnsyncedOrdersForUser(userId);
+
+                if (orders == null || orders.isEmpty()) {
+                    Log.d(TAG, "No unsynced orders");
+                    return;
+                }
 
                 for (Order order : orders) {
 
                     List<OrderItem> items =
-                            db.orderItemDao().getOrderItemsByOrderId(order.id);
+                            db.orderItemDao()
+                                    .getOrderItemsByOrderId(order.id);
 
-                    JSONObject json = new JSONObject();
-                    json.put("user_id", order.userId);
-                    json.put("total_amount", order.totalAmount);
-
-                    JSONArray arr = new JSONArray();
-                    for (OrderItem it : items) {
-                        JSONObject o = new JSONObject();
-                        o.put("product_name", it.productName);
-                        o.put("quantity", it.quantity);
-                        o.put("price", it.totalPrice);
-                        arr.put(o);
+                    if (items == null || items.isEmpty()) {
+                        Log.e(TAG, "Order has no items: " + order.id);
+                        continue;
                     }
-                    json.put("items", arr);
+
+                    JSONArray itemsArray = new JSONArray();
+                    int subTotal = 0;
+                    int totalWeight = 0;
+
+                    for (OrderItem it : items) {
+
+                        if (it.quantity <= 0) continue;
+
+                        // ✅ SAFE & ACCURATE
+                        int pricePerBox =
+                                (int) Math.round(it.totalPrice / it.quantity);
+
+                        JSONObject itemJson = new JSONObject();
+                        itemJson.put("product_name", it.productName);
+                        itemJson.put("quantity", it.quantity);
+                        itemJson.put("price", pricePerBox);
+
+                        itemsArray.put(itemJson);
+
+                        subTotal += pricePerBox * it.quantity;
+                        totalWeight += it.quantity * it.kgPerBox;
+                    }
+
+                    JSONObject payload = new JSONObject();
+                    payload.put("sub_total", subTotal);
+                    payload.put("delivery_charge", order.deliveryCharge);
+                    payload.put("packaging_charge", order.packagingCharge);
+                    payload.put(
+                            "total_amount",
+                            subTotal
+                                    + order.deliveryCharge
+                                    + order.packagingCharge
+                    );
+                    payload.put("total_weight", totalWeight);
+                    payload.put("payment_method", order.paymentMethod);
+                    payload.put("items", itemsArray);
 
                     RequestBody body = RequestBody.create(
-                            MediaType.parse("application/json"),
-                            json.toString()
+                            payload.toString(),
+                            MediaType.get("application/json; charset=utf-8")
                     );
 
-                    // ✅ VERY IMPORTANT FIX
-                    Request req = new Request.Builder()
-                            .url(Constants.API_CREATE_ORDER)
+                    Request request = new Request.Builder()
+                            .url(Constants.PHP_BASE_URL + "client/create_order.php")
                             .addHeader("x-api-key", Constants.API_KEY)
-                            .addHeader("Content-Type", "application/json")
+                            .addHeader("Authorization", "Bearer " + token)
                             .post(body)
                             .build();
 
-                    Response res = client.newCall(req).execute();
+                    try (Response response = client.newCall(request).execute()) {
 
-                    String responseStr = res.body() != null
-                            ? res.body().string()
-                            : "";
+                        if (response.body() == null) continue;
 
-                    Log.d(TAG, "SERVER: " + responseStr);
+                        String resStr = response.body().string();
+                        Log.d(TAG, "SERVER: " + resStr);
 
-                    if (res.isSuccessful()) {
-                        JSONObject resp = new JSONObject(responseStr);
+                        if (!response.isSuccessful()) continue;
 
-                        if (resp.optBoolean("success")) {
-                            long serverOrderId = resp.optLong("order_id", 0);
+                        JSONObject res = new JSONObject(resStr);
 
-                            db.orderDao()
-                                    .markOrderAsSynced(order.id, serverOrderId);
+                        if (res.optBoolean("success")) {
 
-                            Log.d(TAG, "Order synced OK");
+                            long serverId = res.optLong("order_id", 0);
+
+                            if (serverId > 0) {
+                                db.orderDao()
+                                        .markOrderAsSynced(order.id, serverId);
+
+                                Log.d(TAG,
+                                        "Order synced: local="
+                                                + order.id
+                                                + " server="
+                                                + serverId
+                                );
+                            }
                         }
                     }
-
-                    res.close();
                 }
 
             } catch (Exception e) {
-                Log.e(TAG, "Sync error", e);
+                Log.e(TAG, "Sync failed", e);
             } finally {
-                isSyncing = false;
+                isSyncing.set(false);
             }
         });
-    }
-
-    public static void listenForSyncConfirmation(Socket socket) {
-        // no-op
     }
 }

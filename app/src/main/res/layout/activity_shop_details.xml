@@ -12,6 +12,7 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <!-- Header -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -36,6 +37,7 @@
                 android:textColor="@color/text_secondary"/>
         </LinearLayout>
 
+        <!-- Photo -->
         <TextView
             style="@style/FieldLabel"
             android:layout_width="match_parent"
@@ -63,12 +65,13 @@
                 android:textColor="@color/primary_green"/>
         </LinearLayout>
 
+        <!-- Shop Name -->
         <TextView
             style="@style/FieldLabel"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Shop name / Street" />
+            android:text="Shop Name" />
 
         <EditText
             android:id="@+id/etShopName"
@@ -76,10 +79,25 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="12dp"
-            android:hint="Shop name / Street"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_secondary" />
+            android:hint="Enter Shop Name" />
 
+        <!-- Street -->
+        <TextView
+            style="@style/FieldLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="Street" />
+
+        <EditText
+            android:id="@+id/etStreet"
+            style="@style/RoundedInput"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="12dp"
+            android:hint="Enter Street" />
+
+        <!-- Area -->
         <TextView
             style="@style/FieldLabel"
             android:layout_width="match_parent"
@@ -93,10 +111,9 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="12dp"
-            android:hint="Area / Locality"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_secondary" />
+            android:hint="Area / Locality" />
 
+        <!-- Landmark -->
         <TextView
             style="@style/FieldLabel"
             android:layout_width="match_parent"
@@ -110,10 +127,9 @@
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:layout_marginTop="12dp"
-            android:hint="Landmark"
-            android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_secondary" />
+            android:hint="Landmark" />
 
+        <!-- Pincode + City -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -127,9 +143,7 @@
                 android:layout_height="52dp"
                 android:layout_weight="1"
                 android:hint="Pincode"
-                android:inputType="number"
-                android:textColor="@color/text_primary"
-                android:textColorHint="@color/text_secondary" />
+                android:inputType="number" />
 
             <EditText
                 android:id="@+id/etCity"
@@ -139,10 +153,8 @@
                 android:layout_weight="1"
                 android:layout_marginStart="12dp"
                 android:text="Bengaluru"
-                android:alpha="0.6"
                 android:enabled="false"
-                android:textColor="@color/text_secondary" />
-
+                android:alpha="0.6" />
         </LinearLayout>
 
         <Button
@@ -152,5 +164,6 @@
             android:layout_height="56dp"
             android:layout_marginTop="32dp"
             android:text="Submit" />
+
     </LinearLayout>
 </ScrollView>

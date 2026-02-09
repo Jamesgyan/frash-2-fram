@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.os.CountDownTimer;
 import android.text.Editable;
 import android.text.TextWatcher;
-import android.util.Base64;
 import android.view.KeyEvent;
 import android.view.animation.AnimationUtils;
 import android.widget.EditText;
@@ -16,11 +15,9 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.client_app_20.R;
-import com.example.client_app_20.db.AppDatabase;
-import com.example.client_app_20.models.User;
+import com.example.client_app_20.utils.SessionManager;
 import com.example.client_app_20.network.ApiClient;
 import com.example.client_app_20.network.ApiService;
-import com.example.client_app_20.utils.SessionManager;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -36,6 +33,7 @@ public class OtpActivity extends AppCompatActivity {
     private TextView tvResend;
 
     private String mobile;
+    private String role;   // 🔥 must come from LoginActivity
     private SessionManager session;
     private boolean isVerifying = false;
 
@@ -45,7 +43,9 @@ public class OtpActivity extends AppCompatActivity {
         setContentView(R.layout.activity_otp);
 
         mobile = getIntent().getStringExtra("MOBILE_NUMBER");
-        if (mobile == null) {
+        role   = getIntent().getStringExtra("ROLE");  // 🔥 IMPORTANT
+
+        if (mobile == null || role == null) {
             finish();
             return;
         }
@@ -87,8 +87,9 @@ public class OtpActivity extends AppCompatActivity {
         Map<String, String> body = new HashMap<>();
         body.put("phone", mobile);
         body.put("otp", enteredOtp.toString());
+        body.put("role", role);  // 🔥 MUST send role
 
-        ApiService api = ApiClient.getClient().create(ApiService.class);
+        ApiService api = ApiClient.getClient(this).create(ApiService.class);
 
         api.verifyOtp(body).enqueue(new Callback<Map<String, Object>>() {
 
@@ -110,15 +111,11 @@ public class OtpActivity extends AppCompatActivity {
                     return;
                 }
 
-                // ✅ TOKEN FROM SERVER
-                String tokenFromServer = String.valueOf(res.get("token"));
+                // ✅ USE SERVER VALUES EXACTLY
+                int userId = ((Number) res.get("user_id")).intValue();
+                String token = String.valueOf(res.get("token"));
+                String roleRes = String.valueOf(res.get("role"));
 
-                // decode token: userId|mobile
-                String decoded = new String(Base64.decode(tokenFromServer, Base64.DEFAULT));
-                String[] parts = decoded.split("\\|");
-                int userId = Integer.parseInt(parts[0]);
-
-                // ✅ READ REAL SERVER FLAGS
                 boolean profileDone =
                         "1".equals(String.valueOf(res.get("profile_completed")));
                 boolean shopDone =
@@ -126,38 +123,18 @@ public class OtpActivity extends AppCompatActivity {
                 boolean approved =
                         "1".equals(String.valueOf(res.get("approved")));
 
-                // ✅ SESSION
                 session.createSession(
-                        String.valueOf(userId),
-                        tokenFromServer,
-                        "client",
-                        mobile
+                        userId,          // ✅ INT (MATCHES METHOD)
+                        roleRes,
+                        mobile,
+                        token,
+                        profileDone,
+                        shopDone,
+                        approved
                 );
 
-                session.setProfileCompleted(profileDone);
-                session.setShopCompleted(shopDone);
-                session.setApproved(approved);
+                navigateNext(approved, profileDone, shopDone);
 
-                // ✅ SAVE USER IN ROOM
-                AppDatabase.getExecutor().execute(() -> {
-
-                    AppDatabase db = AppDatabase.getInstance(OtpActivity.this);
-                    db.userDao().logoutAll();
-
-                    User u = new User();
-                    u.id = userId;
-                    u.mobileNumber = mobile;
-                    u.isLoggedIn = true;
-                    u.profileCompleted = profileDone;
-                    u.shopCompleted = shopDone;
-                    u.isApproved = approved;
-
-                    db.userDao().insert(u);
-
-                    runOnUiThread(() ->
-                            navigateNext(approved, profileDone, shopDone)
-                    );
-                });
             }
 
             @Override

@@ -24,6 +24,7 @@ public class CartItem {
     @ColumnInfo(name = "product_id")
     public int productId;
 
+    // quantity = number of boxes
     @ColumnInfo(name = "quantity")
     public int quantity;
 
@@ -32,6 +33,6 @@ public class CartItem {
 
     public CartItem() {
         this.addedAt = System.currentTimeMillis();
-        this.quantity = 15;
+        this.quantity = 1; // ✅ Correct default (1 box)
     }
 }

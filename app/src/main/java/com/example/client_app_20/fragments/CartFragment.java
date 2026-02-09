@@ -38,22 +38,24 @@ import okhttp3.Response;
 
 public class CartFragment extends Fragment implements CartAdapter.CartItemListener {
 
+    private static final int KG_PER_BOX = 15;
+
     private RecyclerView recyclerViewCart;
-    private TextView tvCartTitle, tvDelivery, tvPackaging, tvTotal;
+    private TextView tvCartTitle, tvSubtotal, tvDelivery, tvPackaging, tvTotal;
+    private Button btnProceedToPay;
 
     private CartAdapter cartAdapter;
     private final List<CartItem> cartItemList = new ArrayList<>();
     private final Map<Integer, Product> productMap = new HashMap<>();
 
-    private static final int KG_PER_BOX = 15;
-
     private int deliveryCharge = 0;
-    private int freeAbove = 0;
     private int packagingCharge = 0;
-    private int otherCharge = 0;
 
     private AppDatabase db;
     private final OkHttpClient client = new OkHttpClient();
+
+    private boolean pricingLoaded = false;
+    private boolean cartLoaded = false;
 
     @Override
     public View onCreateView(
@@ -61,62 +63,71 @@ public class CartFragment extends Fragment implements CartAdapter.CartItemListen
             ViewGroup container,
             Bundle savedInstanceState
     ) {
+
         View view = inflater.inflate(R.layout.fragment_cart, container, false);
 
         recyclerViewCart = view.findViewById(R.id.recyclerViewCart);
         tvCartTitle = view.findViewById(R.id.tvCartTitle);
+        tvSubtotal = view.findViewById(R.id.tvSubtotal);
         tvDelivery = view.findViewById(R.id.tvDelivery);
         tvPackaging = view.findViewById(R.id.tvPackaging);
         tvTotal = view.findViewById(R.id.tvTotal);
-        Button btnProceedToPay = view.findViewById(R.id.btnProceedToPay);
+        btnProceedToPay = view.findViewById(R.id.btnProceedToPay);
 
         recyclerViewCart.setLayoutManager(new LinearLayoutManager(requireContext()));
 
         db = AppDatabase.getInstance(requireContext());
 
-        cartAdapter = new CartAdapter(cartItemList, productMap, this, false);
+        cartAdapter = new CartAdapter(cartItemList, productMap, this);
         recyclerViewCart.setAdapter(cartAdapter);
 
         btnProceedToPay.setOnClickListener(v -> {
             if (cartItemList.isEmpty()) {
-                Toast.makeText(requireContext(), "Cart is empty", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(),
+                        "Cart is empty", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            PaymentFragment fragment = new PaymentFragment();
             getParentFragmentManager()
                     .beginTransaction()
-                    .replace(R.id.fragment_container, fragment)
+                    .replace(R.id.fragment_container, new PaymentFragment())
                     .addToBackStack(null)
                     .commit();
         });
 
-        loadProducts();
-        loadCartItems();
+        loadProductsAndCart();
         fetchAdminPricing();
 
         return view;
     }
 
+    /* ================= PRICING ================= */
+
     private void fetchAdminPricing() {
+
         Request request = new Request.Builder()
-                .url(Constants.API_PRICING)
+                .url(Constants.PHP_BASE_URL + "config/pricing.php")
+                .addHeader("x-api-key", Constants.API_KEY)
                 .get()
                 .build();
 
         client.newCall(request).enqueue(new Callback() {
+
             @Override public void onFailure(Call call, IOException e) {}
 
             @Override
             public void onResponse(Call call, Response response) throws IOException {
-                if (!response.isSuccessful()) return;
+
+                if (!response.isSuccessful() || response.body() == null) return;
 
                 try {
-                    JSONObject obj = new JSONObject(response.body().string());
-                    deliveryCharge = obj.getInt("delivery_charge");
-                    freeAbove = obj.getInt("free_delivery_above");
-                    packagingCharge = obj.getInt("packaging_charge");
-                    otherCharge = obj.getInt("other_charge");
+                    JSONObject root = new JSONObject(response.body().string());
+                    if (!root.getBoolean("success")) return;
+
+                    deliveryCharge = root.getInt("delivery_charge");
+                    packagingCharge = root.getInt("packaging_charge");
+
+                    pricingLoaded = true;
 
                     if (isAdded()) {
                         requireActivity().runOnUiThread(CartFragment.this::updateCartSummary);
@@ -126,73 +137,81 @@ public class CartFragment extends Fragment implements CartAdapter.CartItemListen
         });
     }
 
-    private void loadProducts() {
+    /* ================= LOAD DATA ================= */
+
+    private void loadProductsAndCart() {
+
         AppDatabase.getExecutor().execute(() -> {
-            List<Product> products = db.productDao().getAllProducts();
+
             productMap.clear();
-            for (Product p : products) {
+            for (Product p : db.productDao().getAllProducts()) {
                 productMap.put(p.id, p);
             }
 
-            if (isAdded()) {
-                requireActivity().runOnUiThread(this::updateCartSummary);
-            }
-        });
-    }
+            cartItemList.clear();
+            List<CartItem> items = db.cartDao().getAllItems();
+            if (items != null) cartItemList.addAll(items);
 
-    private void loadCartItems() {
-        AppDatabase.getExecutor().execute(() -> {
-            List<CartItem> freshItems = db.cartDao().getAllItems();
+            cartLoaded = true;
 
             if (!isAdded()) return;
 
             requireActivity().runOnUiThread(() -> {
-                cartItemList.clear();
-                if (freshItems != null) {
-                    cartItemList.addAll(freshItems);
-                }
                 cartAdapter.notifyDataSetChanged();
-
-                if (cartItemList.isEmpty()) {
-                    getParentFragmentManager().popBackStack();
-                } else {
-                    updateCartSummary();
-                }
+                updateCartSummary();
             });
         });
     }
 
+    /* ================= SUMMARY ================= */
+
     @SuppressLint("SetTextI18n")
     private void updateCartSummary() {
+
+        if (!cartLoaded || !pricingLoaded) return;
+
+        if (cartItemList.isEmpty()) {
+            tvCartTitle.setText("Cart (0 boxes)");
+            tvSubtotal.setText("Subtotal: ₹0");
+            tvDelivery.setText("₹0");
+            tvPackaging.setText("₹0");
+            tvTotal.setText("₹0");
+            return;
+        }
+
         int totalBoxes = 0;
         int subTotal = 0;
 
         for (CartItem item : cartItemList) {
+
+            if (item.quantity <= 0) continue;
+
             Product product = productMap.get(item.productId);
             if (product == null) continue;
 
-            int boxes = item.quantity;
-            int kg = boxes * KG_PER_BOX;
+            int kg = item.quantity * KG_PER_BOX;
             int amount = (int) (kg * product.pricePerKg);
 
-            totalBoxes += boxes;
+            totalBoxes += item.quantity;
             subTotal += amount;
         }
 
-        int finalDelivery = (subTotal >= freeAbove) ? 0 : deliveryCharge;
-        int grandTotal = subTotal + finalDelivery + packagingCharge + otherCharge;
+        int grandTotal = subTotal + deliveryCharge + packagingCharge;
 
         tvCartTitle.setText("Cart (" + totalBoxes + " boxes)");
-        tvDelivery.setText(finalDelivery == 0 ? "FREE" : "₹" + finalDelivery);
+        tvSubtotal.setText("Subtotal: ₹" + subTotal);
+        tvDelivery.setText(deliveryCharge == 0 ? "FREE" : "₹" + deliveryCharge);
         tvPackaging.setText("₹" + packagingCharge);
         tvTotal.setText("₹" + grandTotal);
     }
+
+    /* ================= ADAPTER EVENTS ================= */
 
     @Override
     public void onIncrease(int productId) {
         AppDatabase.getExecutor().execute(() -> {
             db.cartDao().incrementQuantity(productId, 1);
-            loadCartItems();
+            loadProductsAndCart();
         });
     }
 
@@ -200,7 +219,13 @@ public class CartFragment extends Fragment implements CartAdapter.CartItemListen
     public void onDecrease(int productId) {
         AppDatabase.getExecutor().execute(() -> {
             db.cartDao().incrementQuantity(productId, -1);
-            loadCartItems();
+
+            CartItem item = db.cartDao().getCartItemByProductId(productId);
+            if (item == null || item.quantity <= 0) {
+                db.cartDao().deleteByProductId(productId);
+            }
+
+            loadProductsAndCart();
         });
     }
 
@@ -208,9 +233,11 @@ public class CartFragment extends Fragment implements CartAdapter.CartItemListen
     public void onDelete(int productId) {
         AppDatabase.getExecutor().execute(() -> {
             db.cartDao().deleteByProductId(productId);
-            loadCartItems();
+            loadProductsAndCart();
         });
     }
+
+    /* ================= NAV ================= */
 
     @Override
     public void onResume() {

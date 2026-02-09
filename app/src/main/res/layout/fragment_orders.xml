@@ -7,15 +7,16 @@
     android:background="@color/background_light"
     android:padding="16dp">
 
-    <TextView
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="Logo"
-        android:textColor="@color/green_primary"
-        android:textSize="18sp"
-        android:textStyle="bold|italic"
-        android:layout_marginBottom="20dp"/>
+    <!-- 🔥 LOGO (LEFT ALIGNED, NO BACKGROUND) -->
+    <ImageView
+        android:layout_width="140dp"
+        android:layout_height="48dp"
+        android:layout_marginBottom="20dp"
+        android:src="@drawable/f2s_logo"
+        android:contentDescription="App Logo"
+        android:scaleType="fitStart" />
 
+    <!-- DATE RANGE -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -43,7 +44,7 @@
             android:layout_height="wrap_content"
             android:text="-"
             android:paddingHorizontal="8dp"
-            android:textColor="@color/text_secondary"/>
+            android:textColor="@color/text_secondary" />
 
         <TextView
             android:id="@+id/tvToDateDisplay"
@@ -61,6 +62,7 @@
             app:drawableTint="@color/primary_green" />
     </LinearLayout>
 
+    <!-- ORDERS LIST -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"

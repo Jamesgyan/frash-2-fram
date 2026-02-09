@@ -10,15 +10,9 @@ import androidx.room.*;
                         parentColumns = "id",
                         childColumns = "order_id",
                         onDelete = ForeignKey.CASCADE
-                ),
-                @ForeignKey(
-                        entity = Product.class,
-                        parentColumns = "id",
-                        childColumns = "product_id",
-                        onDelete = ForeignKey.CASCADE
                 )
         },
-        indices = {@Index("order_id"), @Index("product_id")}
+        indices = {@Index("order_id")}
 )
 public class OrderItem {
 
@@ -28,6 +22,7 @@ public class OrderItem {
     @ColumnInfo(name = "order_id")
     public long orderId;
 
+    // ✅ Just a stored value (NO FK)
     @ColumnInfo(name = "product_id")
     public int productId;
 

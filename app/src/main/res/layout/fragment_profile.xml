@@ -12,15 +12,16 @@
         android:orientation="vertical"
         android:padding="20dp">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Logo"
-            android:textColor="@color/green_primary"
-            android:textStyle="bold|italic"
-            android:textSize="18sp"
-            android:layout_marginBottom="24dp" />
+        <!-- LOGO -->
+        <ImageView
+            android:layout_width="140dp"
+            android:layout_height="48dp"
+            android:layout_marginBottom="24dp"
+            android:src="@drawable/f2s_logo"
+            android:contentDescription="App Logo"
+            android:scaleType="fitStart" />
 
+        <!-- PROFILE HEADER -->
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -32,7 +33,6 @@
                 android:layout_height="88dp"
                 android:src="@drawable/ic_profile_placeholder"
                 android:scaleType="centerCrop"
-                android:contentDescription="Profile photo"
                 app:shapeAppearanceOverlay="@style/CircleImage" />
 
             <com.google.android.material.floatingactionbutton.FloatingActionButton
@@ -42,7 +42,6 @@
                 android:layout_alignBottom="@id/ivProfilePhoto"
                 android:layout_alignEnd="@id/ivProfilePhoto"
                 android:src="@drawable/ic_edit"
-                android:contentDescription="Edit profile photo"
                 app:tint="@android:color/white"
                 app:backgroundTint="@color/primary_green"
                 app:fabCustomSize="32dp" />
@@ -59,7 +58,6 @@
                     android:id="@+id/tvName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/hello"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:textColor="@color/text_primary" />
@@ -68,7 +66,6 @@
                     android:id="@+id/tvMobile"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="9874600283"
                     android:textColor="@color/text_secondary"
                     android:layout_marginTop="4dp" />
 
@@ -76,19 +73,18 @@
                     android:id="@+id/tvShopName"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Shop name"
                     android:textColor="@color/text_secondary"
                     android:layout_marginTop="2dp" />
             </LinearLayout>
         </RelativeLayout>
 
+        <!-- SUPPORT -->
         <TextView
             style="@style/SectionTitle"
-            android:text="@string/support"
-            android:textSize="16sp"
-            android:layout_marginBottom="8dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="@string/support"
+            android:layout_marginBottom="8dp" />
 
         <LinearLayout
             android:id="@+id/layoutCall"
@@ -100,8 +96,7 @@
 
             <TextView
                 style="@style/ProfileText"
-                android:text="Call +91 9874556300"
-                android:textColor="@color/text_primary" />
+                android:text="Call +91 9874556300" />
         </LinearLayout>
 
         <LinearLayout
@@ -114,18 +109,17 @@
 
             <TextView
                 style="@style/ProfileText"
-                android:text="Message +91 9874556300"
-                android:textColor="@color/text_primary" />
+                android:text="Message +91 9874556300" />
         </LinearLayout>
 
+        <!-- SETTINGS -->
         <TextView
             style="@style/SectionTitle"
-            android:text="@string/settings"
-            android:textSize="16sp"
-            android:layout_marginTop="24dp"
-            android:layout_marginBottom="8dp"
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            android:text="@string/settings"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp" />
 
         <LinearLayout style="@style/ProfileRow">
 
@@ -136,7 +130,6 @@
             <TextView
                 style="@style/ProfileText"
                 android:text="@string/notification"
-                android:textColor="@color/text_primary"
                 android:layout_width="0dp"
                 android:layout_weight="1" />
 
@@ -156,7 +149,6 @@
             <TextView
                 style="@style/ProfileText"
                 android:text="@string/dark_mode"
-                android:textColor="@color/text_primary"
                 android:layout_width="0dp"
                 android:layout_weight="1" />
 
@@ -173,6 +165,7 @@
             android:background="@color/divider"
             android:layout_marginVertical="24dp" />
 
+        <!-- LOGOUT -->
         <LinearLayout
             android:id="@+id/btnLogout"
             style="@style/ProfileRow">
@@ -184,13 +177,12 @@
                 app:tint="#C62828" />
 
             <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:text="@string/logout"
                 android:textStyle="bold"
                 android:textColor="#C62828"
-                android:layout_marginStart="12dp"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:paddingStart="16dp" />
+                android:layout_marginStart="12dp" />
         </LinearLayout>
 
     </LinearLayout>

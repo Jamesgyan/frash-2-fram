@@ -1,198 +1,336 @@
 package com.example.client_app_20.fragments;
 
 import android.os.Bundle;
-import android.view.*;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.FrameLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.client_app_20.R;
+import com.example.client_app_20.activities.MainActivity;
+import com.example.client_app_20.adapters.CartAdapter;
 import com.example.client_app_20.db.AppDatabase;
 import com.example.client_app_20.models.CartItem;
+import com.example.client_app_20.models.Order;
+import com.example.client_app_20.models.OrderItem;
 import com.example.client_app_20.models.Product;
 import com.example.client_app_20.network.ApiClient;
 import com.example.client_app_20.network.ApiService;
 import com.example.client_app_20.utils.SessionManager;
+import com.razorpay.Checkout;
+import com.razorpay.PaymentResultListener;
 
-import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class PaymentFragment extends Fragment {
+public class PaymentFragment extends Fragment implements PaymentResultListener {
 
     private static final int KG_PER_BOX = 15;
 
-    private TextView tvSubtotal, tvDelivery, tvPackaging, tvToPay;
+    private RecyclerView rvCartItems;
+    private TextView tvSubtotal, tvDeliveryCharge, tvPackagingCharge, tvToPay;
     private FrameLayout sliderPay;
 
     private AppDatabase db;
     private SessionManager session;
 
+    private final List<CartItem> cartItems = new ArrayList<>();
+    private final Map<Integer, Product> productMap = new HashMap<>();
+    private CartAdapter adapter;
+
     private int deliveryCharge = 0;
-    private int freeDeliveryAbove = 0;
     private int packagingCharge = 0;
-    private int otherCharge = 0;
 
     private int subtotal = 0;
-    private int delivery = 0;
-    private int finalAmount = 0;
     private int totalWeight = 0;
+    private int finalAmount = 0;
+
+    private boolean pricingLoaded = false;
+    private boolean cartLoaded = false;
+    private boolean orderInProgress = false;
+
+    private long currentServerOrderId = -1;
 
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater,
-                             ViewGroup container,
-                             Bundle savedInstanceState) {
-
+    public View onCreateView(
+            @NonNull LayoutInflater inflater,
+            ViewGroup container,
+            Bundle savedInstanceState
+    ) {
         View view = inflater.inflate(R.layout.fragment_payment, container, false);
 
         session = new SessionManager(requireContext());
         db = AppDatabase.getInstance(requireContext());
 
+        rvCartItems = view.findViewById(R.id.rvCartItems);
         tvSubtotal = view.findViewById(R.id.tvSubtotal);
-        tvDelivery = view.findViewById(R.id.tvDeliveryCharge);
-        tvPackaging = view.findViewById(R.id.tvPackagingCharge);
+        tvDeliveryCharge = view.findViewById(R.id.tvDeliveryCharge);
+        tvPackagingCharge = view.findViewById(R.id.tvPackagingCharge);
         tvToPay = view.findViewById(R.id.tvToPay);
         sliderPay = view.findViewById(R.id.sliderPay);
 
-        fetchPricingFromAdmin();
-        sliderPay.setOnClickListener(v -> saveOrder());
+        adapter = new CartAdapter(cartItems, productMap);
+        rvCartItems.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rvCartItems.setAdapter(adapter);
+
+        sliderPay.setOnClickListener(v -> {
+            if (!orderInProgress) saveOrder();
+        });
+
+        loadCart();
+        fetchPricing();
 
         return view;
     }
 
-    // ---------------- PRICING ----------------
+    /* ================= LOAD CART ================= */
 
-    private void fetchPricingFromAdmin() {
+    private void loadCart() {
+        AppDatabase.getExecutor().execute(() -> {
 
-        ApiService api = ApiClient.getClient().create(ApiService.class);
+            cartItems.clear();
+            List<CartItem> items = db.cartDao().getAllItems();
+            if (items != null) cartItems.addAll(items);
 
-        api.getPricingSettings().enqueue(new Callback<Map<String, Object>>() {
-            @Override
-            public void onResponse(Call<Map<String, Object>> call,
-                                   Response<Map<String, Object>> response) {
-
-                if (response.isSuccessful() && response.body() != null) {
-
-                    Map<String, Object> data =
-                            (Map<String, Object>) response.body().get("data");
-
-                    deliveryCharge = ((Double) data.get("delivery_charge")).intValue();
-                    freeDeliveryAbove = ((Double) data.get("free_delivery_above")).intValue();
-                    packagingCharge = ((Double) data.get("packaging_charge")).intValue();
-                    otherCharge = ((Double) data.get("other_charge")).intValue();
-                }
-
-                calculateAmounts();
+            productMap.clear();
+            for (CartItem c : cartItems) {
+                Product p = db.productDao().getProductById(c.productId);
+                if (p != null) productMap.put(c.productId, p);
             }
 
-            @Override
-            public void onFailure(Call<Map<String, Object>> call, Throwable t) {
-                calculateAmounts();
-            }
+            cartLoaded = true;
+
+            if (!isAdded()) return;
+
+            requireActivity().runOnUiThread(() -> {
+                adapter.notifyDataSetChanged();
+                tryCalculateTotals();
+            });
         });
     }
 
-    // ---------------- CALCULATION ----------------
+    /* ================= FETCH PRICING ================= */
 
-    private void calculateAmounts() {
+    private void fetchPricing() {
+        ApiService api = ApiClient.getClient(requireContext()).create(ApiService.class);
+
+        api.getPricingSettings().enqueue(new Callback<Map<String, Object>>() {
+            @Override
+            public void onResponse(
+                    Call<Map<String, Object>> call,
+                    Response<Map<String, Object>> response
+            ) {
+                if (!response.isSuccessful() || response.body() == null) return;
+
+                Map<String, Object> data =
+                        (Map<String, Object>) response.body().get("data");
+
+                if (data == null) return;
+
+                deliveryCharge = ((Number) data.get("delivery_charge")).intValue();
+                packagingCharge = ((Number) data.get("packaging_charge")).intValue();
+
+                pricingLoaded = true;
+                tryCalculateTotals();
+            }
+
+            @Override public void onFailure(Call<Map<String, Object>> call, Throwable t) {}
+        });
+    }
+
+    /* ================= TOTAL CALC ================= */
+
+    private void tryCalculateTotals() {
+        if (!pricingLoaded || !cartLoaded || !isAdded()) return;
 
         subtotal = 0;
         totalWeight = 0;
 
-        List<CartItem> cartItems = db.cartDao().getAllItems();
-
         for (CartItem c : cartItems) {
-            Product p = db.productDao().getProductById(c.productId);
-            if (p != null) {
-                int weight = c.quantity * KG_PER_BOX;
-                subtotal += weight * p.pricePerKg;
-                totalWeight += weight;
-            }
+            if (c.quantity <= 0) continue;
+
+            Product p = productMap.get(c.productId);
+            if (p == null) continue;
+
+            int weight = c.quantity * KG_PER_BOX;
+            int itemTotal = (int) (weight * p.pricePerKg);
+
+            subtotal += itemTotal;
+            totalWeight += weight;
         }
 
-        delivery = subtotal >= freeDeliveryAbove ? 0 : deliveryCharge;
-        finalAmount = subtotal + delivery + packagingCharge + otherCharge;
+        finalAmount = subtotal + deliveryCharge + packagingCharge;
 
         tvSubtotal.setText("Subtotal: ₹" + subtotal);
-        tvDelivery.setText("Delivery: ₹" + delivery);
-        tvPackaging.setText("Packaging: ₹" + packagingCharge);
+        tvDeliveryCharge.setText(
+                deliveryCharge == 0 ? "Delivery: FREE" : "Delivery: ₹" + deliveryCharge
+        );
+        tvPackagingCharge.setText("Packaging: ₹" + packagingCharge);
         tvToPay.setText("To Pay: ₹" + finalAmount);
     }
 
-    // ---------------- CREATE ORDER ----------------
+    /* ================= SAVE ORDER ================= */
 
     private void saveOrder() {
 
-        try {
-            List<CartItem> cartItems = db.cartDao().getAllItems();
+        if (finalAmount <= 0) {
+            Toast.makeText(requireContext(),
+                    "Invalid order amount", Toast.LENGTH_SHORT).show();
+            return;
+        }
 
-            JSONArray itemsArray = new JSONArray();
+        orderInProgress = true;
+        sliderPay.setEnabled(false);
 
-            for (CartItem c : cartItems) {
-                Product p = db.productDao().getProductById(c.productId);
-                if (p == null) continue;
+        Map<String, Object> body = new HashMap<>();
+        body.put("sub_total", subtotal);
+        body.put("delivery_charge", deliveryCharge);
+        body.put("packaging_charge", packagingCharge);
+        body.put("total_amount", finalAmount);
+        body.put("total_weight", totalWeight);
+        body.put("payment_method", "Online");
 
-                JSONObject obj = new JSONObject();
-                obj.put("product_name", p.name);
-                obj.put("quantity", c.quantity);
-                obj.put("price", p.pricePerKg * KG_PER_BOX);
+        ApiService api = ApiClient.getClient(requireContext()).create(ApiService.class);
 
-                itemsArray.put(obj);
+        api.createOrder(body).enqueue(new Callback<Map<String, Object>>() {
+            @Override
+            public void onResponse(Call<Map<String, Object>> call,
+                                   Response<Map<String, Object>> response) {
+
+                if (!response.isSuccessful()
+                        || response.body() == null
+                        || !Boolean.TRUE.equals(response.body().get("success"))) {
+
+                    orderInProgress = false;
+                    sliderPay.setEnabled(true);
+                    Toast.makeText(requireContext(),
+                            "Order failed", Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                currentServerOrderId =
+                        ((Number) response.body().get("order_id")).longValue();
+
+                startRazorpay();
             }
 
-            Map<String, Object> body = new HashMap<>();
-            body.put("sub_total", subtotal);
-            body.put("delivery_charge", delivery);
-            body.put("packaging_charge", packagingCharge);
-            body.put("other_charge", otherCharge);
-            body.put("total_amount", finalAmount);
-            body.put("total_weight", totalWeight);
-            body.put("payment_method", "Online");
-            body.put("items", itemsArray.toString()); // ⭐ MUST BE STRING
+            @Override
+            public void onFailure(Call<Map<String, Object>> call, Throwable t) {
+                orderInProgress = false;
+                sliderPay.setEnabled(true);
+                Toast.makeText(requireContext(),
+                        "Network error", Toast.LENGTH_LONG).show();
+            }
+        });
+    }
 
-            ApiService api = ApiClient.getClient().create(ApiService.class);
+    /* ================= RAZORPAY ================= */
 
-            api.createOrder(body).enqueue(new Callback<Map<String, Object>>() {
-                @Override
-                public void onResponse(Call<Map<String, Object>> call,
-                                       Response<Map<String, Object>> response) {
+    private void startRazorpay() {
 
-                    if (response.isSuccessful()) {
-                        db.cartDao().clearCart();
+        Checkout checkout = new Checkout();
+        checkout.setKeyID("rzp_test_1234567890"); // 🔴 DEMO KEY (replace later)
 
-                        Toast.makeText(getContext(),
-                                "Order Placed Successfully",
-                                Toast.LENGTH_LONG).show();
+        try {
+            JSONObject options = new JSONObject();
+            options.put("name", "Fresh2Farm");
+            options.put("description", "Order Payment");
+            options.put("currency", "INR");
+            options.put("amount", finalAmount * 100);
 
-                        getParentFragmentManager()
-                                .beginTransaction()
-                                .replace(R.id.fragment_container, new OrdersFragment())
-                                .commit();
-                    } else {
-                        Toast.makeText(getContext(),
-                                "Order failed: " + response.code(),
-                                Toast.LENGTH_LONG).show();
-                    }
-                }
-
-                @Override
-                public void onFailure(Call<Map<String, Object>> call, Throwable t) {
-                    Toast.makeText(getContext(),
-                            t.getMessage(),
-                            Toast.LENGTH_LONG).show();
-                }
-            });
+            checkout.open(requireActivity(), options);
 
         } catch (Exception e) {
-            e.printStackTrace();
+            Toast.makeText(requireContext(),
+                    "Payment init failed", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    @Override
+    public void onPaymentSuccess(String razorpayPaymentId) {
+        confirmPayment(razorpayPaymentId);
+    }
+
+    @Override
+    public void onPaymentError(int code, String response) {
+        orderInProgress = false;
+        sliderPay.setEnabled(true);
+        Toast.makeText(requireContext(),
+                "Payment failed", Toast.LENGTH_LONG).show();
+    }
+
+    /* ================= CONFIRM PAYMENT ================= */
+
+    private void confirmPayment(String paymentId) {
+
+        ApiService api = ApiClient.getClient(requireContext()).create(ApiService.class);
+
+        api.confirmPayment(
+                String.valueOf(currentServerOrderId),
+                paymentId,
+                "PAID"
+        ).enqueue(new Callback<Map<String, Object>>() {
+
+            @Override
+            public void onResponse(Call<Map<String, Object>> call,
+                                   Response<Map<String, Object>> response) {
+
+                saveOrderLocally();
+            }
+
+            @Override
+            public void onFailure(Call<Map<String, Object>> call, Throwable t) {
+                Toast.makeText(requireContext(),
+                        "Payment save failed", Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    /* ================= LOCAL SAVE ================= */
+
+    private void saveOrderLocally() {
+
+        AppDatabase.getExecutor().execute(() -> {
+
+            Order order = new Order();
+            order.userId = session.getUserId();
+            order.serverOrderId = currentServerOrderId;
+            order.subTotal = subtotal;
+            order.deliveryCharge = deliveryCharge;
+            order.packagingCharge = packagingCharge;
+            order.totalAmount = finalAmount;
+            order.totalWeight = totalWeight;
+            order.paymentMethod = "Online";
+            order.status = "Paid";
+
+            db.orderDao().insert(order);
+            db.cartDao().clearCart();
+
+            if (!isAdded()) return;
+
+            requireActivity().runOnUiThread(() -> {
+                orderInProgress = false;
+                sliderPay.setEnabled(true);
+                Toast.makeText(requireContext(),
+                        "Payment successful!", Toast.LENGTH_LONG).show();
+                ((MainActivity) requireActivity())
+                        .setSelectedTab(R.id.nav_orders);
+            });
+        });
     }
 }

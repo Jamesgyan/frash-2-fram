@@ -41,39 +41,63 @@ public class SplashActivity extends AppCompatActivity {
             return;
         }
 
-        ApiService api = ApiClient.getClient().create(ApiService.class);
+        // 🔥 Always ask server first
+        checkStatusFromServer();
+    }
+
+    // ======================================================
+
+    private void checkStatusFromServer() {
+
+        ApiService api =
+                ApiClient.getClient(this).create(ApiService.class);
 
         api.checkClientStatus().enqueue(new Callback<Map<String, String>>() {
+
             @Override
             public void onResponse(Call<Map<String, String>> call,
                                    Response<Map<String, String>> response) {
 
                 if (!response.isSuccessful() || response.body() == null) {
-                    go(LoginActivity.class);
+                    go(VerificationPendingActivity.class);
                     return;
                 }
 
-                String status = response.body().get("status");
+                Map<String, String> res = response.body();
 
-                if ("approved".equals(status)) {
+                boolean profileDone =
+                        "1".equals(res.get("profile_completed"));
+                boolean shopDone =
+                        "1".equals(res.get("shop_completed"));
+                boolean approved =
+                        "1".equals(res.get("approved"));
+
+                // 🔥 Sync session
+                session.setProfileCompleted(profileDone);
+                session.setShopCompleted(shopDone);
+                session.setApproved(approved);
+
+                if (approved) {
                     go(MainActivity.class);
-                }
-                else if ("pending".equals(status)) {
+                } else if (!profileDone) {
+                    go(ProfileDetailsActivity.class);
+                } else if (!shopDone) {
+                    go(ShopDetailsActivity.class);
+                } else {
                     go(VerificationPendingActivity.class);
-                }
-                else {
-                    session.logout();
-                    go(LoginActivity.class);
                 }
             }
 
             @Override
             public void onFailure(Call<Map<String, String>> call, Throwable t) {
-                go(LoginActivity.class);
+                go(VerificationPendingActivity.class);
             }
         });
     }
 
+
+
+    // ======================================================
 
     private void go(Class<?> cls) {
         Intent i = new Intent(this, cls);
