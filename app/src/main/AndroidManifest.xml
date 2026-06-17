@@ -1,17 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
-    package="com.example.client_app_20">
-
-    <uses-feature
-        android:name="android.hardware.telephony"
-        android:required="false" />
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <!-- INTERNET -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-
 
     <!-- IMAGE ACCESS -->
     <uses-permission
@@ -21,10 +14,9 @@
     <uses-permission
         android:name="android.permission.READ_MEDIA_IMAGES" />
 
-    <!-- Notifications (Android 13+) -->
+    <!-- Notifications -->
     <uses-permission
-        android:name="android.permission.POST_NOTIFICATIONS"
-        android:required="false" />
+        android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:name=".App"
@@ -34,27 +26,44 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.Client_app_20"
-
         android:usesCleartextTraffic="true"
         android:networkSecurityConfig="@xml/network_security_config"
-        android:enableOnBackInvokedCallback="true"
         tools:targetApi="34">
 
         <activity
             android:name=".activities.SplashActivity"
             android:exported="true">
+
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
         </activity>
 
-        <activity android:name=".activities.LoginActivity" android:exported="false" />
-        <activity android:name=".activities.OtpActivity" android:exported="false" />
-        <activity android:name=".activities.ProfileDetailsActivity" android:exported="false" />
-        <activity android:name=".activities.ShopDetailsActivity" android:exported="false" />
-        <activity android:name=".activities.VerificationPendingActivity" android:exported="false" />
-        <activity android:name=".activities.MainActivity" android:exported="false" />
+        <activity
+            android:name=".activities.LoginActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.OtpActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.ProfileDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.ShopDetailsActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.VerificationPendingActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".activities.MainActivity"
+            android:exported="false" />
 
     </application>
 

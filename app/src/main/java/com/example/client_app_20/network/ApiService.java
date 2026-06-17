@@ -18,6 +18,7 @@ public interface ApiService {
 
     /* ================= AUTH ================= */
 
+    // FIXED: bauth instead of auth
     @POST("bauth/send-otp.php")
     Call<Map<String, Object>> sendOtp(
             @Body Map<String, String> body
@@ -63,7 +64,6 @@ public interface ApiService {
 
     /* ================= PRODUCTS ================= */
 
-    // ✅ MAIN PRODUCT LIST (ADMIN CONTROLLED)
     @GET("products/list.php")
     Call<Map<String, Object>> getProductList();
 
@@ -79,5 +79,4 @@ public interface ApiService {
             @Field("payment_id") String paymentId,
             @Field("payment_status") String status
     );
-
 }

@@ -21,8 +21,7 @@ public class ApiClient {
 
         SessionManager session = new SessionManager(context);
 
-        HttpLoggingInterceptor logging =
-                new HttpLoggingInterceptor();
+        HttpLoggingInterceptor logging = new HttpLoggingInterceptor();
         logging.setLevel(HttpLoggingInterceptor.Level.BODY);
 
         OkHttpClient client = new OkHttpClient.Builder()

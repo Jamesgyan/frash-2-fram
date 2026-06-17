@@ -73,10 +73,35 @@ public class LoginActivity extends AppCompatActivity {
 
                 isLoading = false;
 
-                if (!response.isSuccessful() || response.body() == null) {
-                    Toast.makeText(LoginActivity.this,
-                            "Server error. Try again.",
-                            Toast.LENGTH_LONG).show();
+                // ✅ Enhanced HTTP error checking
+                if (!response.isSuccessful()) {
+                    String errorMsg;
+                    switch (response.code()) {
+                        case 404:
+                            errorMsg = "HTTP Error 404: API endpoint not found";
+                            break;
+                        case 401:
+                            errorMsg = "HTTP Error 401: Unauthorized - Invalid API key";
+                            break;
+                        case 403:
+                            errorMsg = "HTTP Error 403: Forbidden - Access denied";
+                            break;
+                        case 500:
+                            errorMsg = "HTTP Error 500: Server error - Check PHP logs";
+                            break;
+                        default:
+                            errorMsg = "HTTP Error: " + response.code();
+                    }
+                    Toast.makeText(LoginActivity.this, errorMsg, Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                if (response.body() == null) {
+                    Toast.makeText(
+                            LoginActivity.this,
+                            "Empty response from server",
+                            Toast.LENGTH_LONG
+                    ).show();
                     return;
                 }
 
@@ -92,11 +117,8 @@ public class LoginActivity extends AppCompatActivity {
                     i.putExtra("MOBILE_NUMBER", mobile);
                     i.putExtra("ROLE", "client");   // 🔥 VERY IMPORTANT
                     startActivity(i);
-                }
-                else {
-                    Toast.makeText(LoginActivity.this,
-                            message,
-                            Toast.LENGTH_SHORT).show();
+                } else {
+                    Toast.makeText(LoginActivity.this, message, Toast.LENGTH_LONG).show();
                 }
             }
 
@@ -104,9 +126,24 @@ public class LoginActivity extends AppCompatActivity {
             public void onFailure(Call<Map<String, Object>> call, Throwable t) {
                 isLoading = false;
 
-                Toast.makeText(LoginActivity.this,
-                        "Network error. Check connection.",
-                        Toast.LENGTH_LONG).show();
+                // ✅ Print full stack trace for debugging
+                t.printStackTrace();
+
+                String errorMessage = t.getMessage();
+                if (errorMessage != null) {
+                    if (errorMessage.contains("Unable to resolve host")) {
+                        errorMessage = "Cannot connect to server. Check Base URL: " +
+                                com.example.client_app_20.utils.Constants.PHP_BASE_URL;
+                    } else if (errorMessage.contains("timeout")) {
+                        errorMessage = "Connection timeout. Check server is running.";
+                    } else {
+                        errorMessage = "Network error: " + errorMessage;
+                    }
+                } else {
+                    errorMessage = "Network error. Check connection.";
+                }
+
+                Toast.makeText(LoginActivity.this, errorMessage, Toast.LENGTH_LONG).show();
             }
         });
     }

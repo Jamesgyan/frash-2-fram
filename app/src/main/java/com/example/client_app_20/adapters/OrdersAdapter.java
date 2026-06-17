@@ -7,7 +7,6 @@ import android.widget.ImageButton;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
-import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.client_app_20.R;
@@ -67,31 +66,9 @@ public class OrdersAdapter
 
         holder.tvOrderId.setText(displayId);
 
-        // ===== STATUS =====
-        String status = order.status != null ? order.status : "Processing";
-        holder.tvOrderStatus.setText(status);
-
-        int color;
-        switch (status.toLowerCase()) {
-            case "paid":
-                color = ContextCompat.getColor(
-                        holder.itemView.getContext(),
-                        R.color.primary_green
-                );
-                break;
-            case "failed":
-                color = ContextCompat.getColor(
-                        holder.itemView.getContext(),
-                        android.R.color.holo_red_dark
-                );
-                break;
-            default:
-                color = ContextCompat.getColor(
-                        holder.itemView.getContext(),
-                        android.R.color.holo_orange_dark
-                );
-        }
-        holder.tvOrderStatus.setTextColor(color);
+        // ===== STATUS COMPLETELY REMOVED =====
+        // The status TextView is hidden in the layout
+        // No status text or color logic needed
 
         // ===== AMOUNT =====
         holder.tvAmount.setText("₹" + (int) order.totalAmount);
@@ -122,7 +99,7 @@ public class OrdersAdapter
 
     static class OrderVH extends RecyclerView.ViewHolder {
 
-        TextView tvOrderId, tvOrderStatus, tvAmount;
+        TextView tvOrderId, tvAmount;
         MaterialButton btnViewInvoice;
         ImageButton btnDownload;
 
@@ -130,11 +107,12 @@ public class OrdersAdapter
             super(itemView);
 
             tvOrderId = itemView.findViewById(R.id.tvOrderId);
-            tvOrderStatus = itemView.findViewById(R.id.tvOrderStatus);
             tvAmount = itemView.findViewById(R.id.tvAmount);
-
             btnViewInvoice = itemView.findViewById(R.id.btnViewInvoice);
             btnDownload = itemView.findViewById(R.id.btnDownload);
+
+            // tvOrderStatus is removed from the layout
+            // No need to find or reference it
         }
     }
 }

@@ -19,15 +19,10 @@ import com.example.client_app_20.adapters.CartAdapter;
 import com.example.client_app_20.db.AppDatabase;
 import com.example.client_app_20.models.CartItem;
 import com.example.client_app_20.models.Order;
-import com.example.client_app_20.models.OrderItem;
 import com.example.client_app_20.models.Product;
 import com.example.client_app_20.network.ApiClient;
 import com.example.client_app_20.network.ApiService;
 import com.example.client_app_20.utils.SessionManager;
-import com.razorpay.Checkout;
-import com.razorpay.PaymentResultListener;
-
-import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -38,7 +33,7 @@ import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
 
-public class PaymentFragment extends Fragment implements PaymentResultListener {
+public class PaymentFragment extends Fragment {
 
     private static final int KG_PER_BOX = 15;
 
@@ -194,16 +189,47 @@ public class PaymentFragment extends Fragment implements PaymentResultListener {
             return;
         }
 
+        // Check if token exists
+        if (session.getToken() == null || session.getToken().isEmpty()) {
+            Toast.makeText(requireContext(),
+                    "Please login again", Toast.LENGTH_LONG).show();
+            return;
+        }
+
         orderInProgress = true;
         sliderPay.setEnabled(false);
 
+        // Create proper items array as expected by PHP
         Map<String, Object> body = new HashMap<>();
-        body.put("sub_total", subtotal);
+
         body.put("delivery_charge", deliveryCharge);
         body.put("packaging_charge", packagingCharge);
-        body.put("total_amount", finalAmount);
-        body.put("total_weight", totalWeight);
-        body.put("payment_method", "Online");
+        body.put("payment_method", "COD"); // Changed to COD for demo
+
+        // Build items array with product_name, quantity, and price
+        List<Map<String, Object>> items = new ArrayList<>();
+
+        for (CartItem cartItem : cartItems) {
+            Product product = productMap.get(cartItem.productId);
+            if (product == null) continue;
+
+            Map<String, Object> item = new HashMap<>();
+            item.put("product_name", product.name);
+            item.put("quantity", cartItem.quantity);
+            // price per box (15kg)
+            item.put("price", product.pricePerKg * KG_PER_BOX);
+
+            items.add(item);
+        }
+
+        if (items.isEmpty()) {
+            orderInProgress = false;
+            sliderPay.setEnabled(true);
+            Toast.makeText(requireContext(), "Cart is empty", Toast.LENGTH_LONG).show();
+            return;
+        }
+
+        body.put("items", items);
 
         ApiService api = ApiClient.getClient(requireContext()).create(ApiService.class);
 
@@ -212,91 +238,60 @@ public class PaymentFragment extends Fragment implements PaymentResultListener {
             public void onResponse(Call<Map<String, Object>> call,
                                    Response<Map<String, Object>> response) {
 
-                if (!response.isSuccessful()
-                        || response.body() == null
-                        || !Boolean.TRUE.equals(response.body().get("success"))) {
-
+                if (!response.isSuccessful()) {
                     orderInProgress = false;
                     sliderPay.setEnabled(true);
                     Toast.makeText(requireContext(),
-                            "Order failed", Toast.LENGTH_LONG).show();
+                            "HTTP Error: " + response.code(), Toast.LENGTH_LONG).show();
                     return;
                 }
 
-                currentServerOrderId =
-                        ((Number) response.body().get("order_id")).longValue();
+                if (response.body() == null) {
+                    orderInProgress = false;
+                    sliderPay.setEnabled(true);
+                    Toast.makeText(requireContext(),
+                            "Empty response from server", Toast.LENGTH_LONG).show();
+                    return;
+                }
 
-                startRazorpay();
+                Map<String, Object> res = response.body();
+                Boolean success = Boolean.TRUE.equals(res.get("success"));
+
+                if (!success) {
+                    orderInProgress = false;
+                    sliderPay.setEnabled(true);
+
+                    // Show actual error message from PHP
+                    String msg = "Order failed";
+                    if (res.get("message") != null) {
+                        msg = res.get("message").toString();
+                    }
+                    if (res.get("error") != null) {
+                        msg += ": " + res.get("error").toString();
+                    }
+
+                    Toast.makeText(requireContext(), msg, Toast.LENGTH_LONG).show();
+                    return;
+                }
+
+                // Success - get order ID and save locally immediately
+                currentServerOrderId = ((Number) res.get("order_id")).longValue();
+
+                // Show success message
+                Toast.makeText(requireContext(),
+                        "Order placed successfully!", Toast.LENGTH_LONG).show();
+
+                // Save order locally and navigate to orders page
+                saveOrderLocally();
             }
 
             @Override
             public void onFailure(Call<Map<String, Object>> call, Throwable t) {
                 orderInProgress = false;
                 sliderPay.setEnabled(true);
+                t.printStackTrace();
                 Toast.makeText(requireContext(),
-                        "Network error", Toast.LENGTH_LONG).show();
-            }
-        });
-    }
-
-    /* ================= RAZORPAY ================= */
-
-    private void startRazorpay() {
-
-        Checkout checkout = new Checkout();
-        checkout.setKeyID("rzp_test_1234567890"); // 🔴 DEMO KEY (replace later)
-
-        try {
-            JSONObject options = new JSONObject();
-            options.put("name", "Fresh2Farm");
-            options.put("description", "Order Payment");
-            options.put("currency", "INR");
-            options.put("amount", finalAmount * 100);
-
-            checkout.open(requireActivity(), options);
-
-        } catch (Exception e) {
-            Toast.makeText(requireContext(),
-                    "Payment init failed", Toast.LENGTH_SHORT).show();
-        }
-    }
-
-    @Override
-    public void onPaymentSuccess(String razorpayPaymentId) {
-        confirmPayment(razorpayPaymentId);
-    }
-
-    @Override
-    public void onPaymentError(int code, String response) {
-        orderInProgress = false;
-        sliderPay.setEnabled(true);
-        Toast.makeText(requireContext(),
-                "Payment failed", Toast.LENGTH_LONG).show();
-    }
-
-    /* ================= CONFIRM PAYMENT ================= */
-
-    private void confirmPayment(String paymentId) {
-
-        ApiService api = ApiClient.getClient(requireContext()).create(ApiService.class);
-
-        api.confirmPayment(
-                String.valueOf(currentServerOrderId),
-                paymentId,
-                "PAID"
-        ).enqueue(new Callback<Map<String, Object>>() {
-
-            @Override
-            public void onResponse(Call<Map<String, Object>> call,
-                                   Response<Map<String, Object>> response) {
-
-                saveOrderLocally();
-            }
-
-            @Override
-            public void onFailure(Call<Map<String, Object>> call, Throwable t) {
-                Toast.makeText(requireContext(),
-                        "Payment save failed", Toast.LENGTH_LONG).show();
+                        "Network error: " + t.getMessage(), Toast.LENGTH_LONG).show();
             }
         });
     }
@@ -315,10 +310,14 @@ public class PaymentFragment extends Fragment implements PaymentResultListener {
             order.packagingCharge = packagingCharge;
             order.totalAmount = finalAmount;
             order.totalWeight = totalWeight;
-            order.paymentMethod = "Online";
-            order.status = "Paid";
+            order.paymentMethod = "COD";
+            // ✅ Set status to empty string to hide "Pending 🔴"
+            order.status = ""; // Empty status - will show nothing in orders
 
+            // Insert order locally
             db.orderDao().insert(order);
+
+            // Clear cart after successful order
             db.cartDao().clearCart();
 
             if (!isAdded()) return;
@@ -326,8 +325,8 @@ public class PaymentFragment extends Fragment implements PaymentResultListener {
             requireActivity().runOnUiThread(() -> {
                 orderInProgress = false;
                 sliderPay.setEnabled(true);
-                Toast.makeText(requireContext(),
-                        "Payment successful!", Toast.LENGTH_LONG).show();
+
+                // Navigate to Orders page
                 ((MainActivity) requireActivity())
                         .setSelectedTab(R.id.nav_orders);
             });

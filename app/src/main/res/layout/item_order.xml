@@ -47,7 +47,6 @@
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_below="@id/tvAmount"
             android:layout_alignParentEnd="true"
             android:gravity="center_vertical"
             android:orientation="horizontal">
@@ -56,16 +55,9 @@
                 android:id="@+id/tvOrderStatus"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Pending"
                 android:textColor="@color/text_secondary"
                 android:textSize="14sp" />
 
-            <View
-                android:id="@+id/statusIndicator"
-                android:layout_width="10dp"
-                android:layout_height="10dp"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/status_dot" />
         </LinearLayout>
 
     </RelativeLayout>
