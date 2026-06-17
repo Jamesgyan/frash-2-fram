@@ -1,0 +1,28 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.example.client_app_20.app-mergeDebugResources-55:/values-v29/values-v29.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\james\\OneDrive\\Desktop\\client_app_20\\app\\src\\main\\res\\values-v29\\themes.xml",
+                    "from": {
+                        "startLines": "3",
+                        "startColumns": "4",
+                        "startOffsets": "59",
+                        "endLines": "23",
+                        "endColumns": "12",
+                        "endOffsets": "984"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "22",
+                        "endColumns": "12",
+                        "endOffsets": "877"
+                    }
+                }
+            ]
+        }
+    ]
+}

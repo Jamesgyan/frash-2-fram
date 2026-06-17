@@ -1,0 +1,47 @@
+{
+    "logs": [
+        {
+            "outputFile": "com.example.client_app_20.app-mergeDebugResources-55:/values-v17/values-v17.xml",
+            "map": [
+                {
+                    "source": "C:\\Users\\james\\.gradle\\caches\\8.13\\transforms\\35cc21f4f1e7d39cbd1d85bbafdba3b0\\transformed\\appcompat-1.6.1\\res\\values-v17\\values-v17.xml",
+                    "from": {
+                        "startLines": "2,5,9,12,15,18,22,25,29,33,37,40,43,46,50,53,57",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,228,456,614,764,936,1161,1331,1559,1783,2025,2196,2370,2539,2812,3012,3216",
+                        "endLines": "4,8,11,14,17,21,24,28,32,36,39,42,45,49,52,56,60",
+                        "endColumns": "12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12",
+                        "endOffsets": "223,451,609,759,931,1156,1326,1554,1778,2020,2191,2365,2534,2807,3007,3211,3540"
+                    },
+                    "to": {
+                        "startLines": "9,12,16,19,22,25,29,32,36,40,44,47,50,53,57,60,64",
+                        "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
+                        "startOffsets": "371,544,772,930,1080,1252,1477,1647,1875,2099,2341,2512,2686,2855,3128,3328,3532",
+                        "endLines": "11,15,18,21,24,28,31,35,39,43,46,49,52,56,59,63,67",
+                        "endColumns": "12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12,12",
+                        "endOffsets": "539,767,925,1075,1247,1472,1642,1870,2094,2336,2507,2681,2850,3123,3323,3527,3856"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\james\\OneDrive\\Desktop\\client_app_20\\app\\src\\main\\res\\values-v17\\styles.xml",
+                    "from": {
+                        "startLines": "3",
+                        "startColumns": "4",
+                        "startOffsets": "59",
+                        "endLines": "9",
+                        "endColumns": "12",
+                        "endOffsets": "376"
+                    },
+                    "to": {
+                        "startLines": "2",
+                        "startColumns": "4",
+                        "startOffsets": "55",
+                        "endLines": "8",
+                        "endColumns": "12",
+                        "endOffsets": "366"
+                    }
+                }
+            ]
+        }
+    ]
+}

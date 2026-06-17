@@ -1,0 +1,74 @@
+[
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\fragment_payment.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_payment.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\activity_verification_pending.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_verification_pending.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\item_product.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\item_product.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\activity_shop_details.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_shop_details.xml"
+    },
+    {
+        "merged": "com.example.client_app_20.app-mergeDebugResources-56:/layout/item_order.xml",
+        "source": "com.example.client_app_20.app-main-59:/layout/item_order.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\fragment_invoice.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_invoice.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\fragment_shop.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_shop.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\item_cart.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\item_cart.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\activity_otp.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_otp.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\activity_login.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\bottom_sheet_product_info.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\bottom_sheet_product_info.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\activity_splash.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\item_order.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\item_order.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\activity_profile_details.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_profile_details.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\fragment_cart.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_cart.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\fragment_orders.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_orders.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-mergeDebugResources-56:\\layout\\fragment_profile.xml",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_profile.xml"
+    }
+]

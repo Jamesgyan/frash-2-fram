@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="background_dark">#121212</color>
+    <color name="background_light">#121212</color>
+    <color name="black">#000000</color>
+    <color name="bottom_nav_bg">#1E1E1E</color>
+    <color name="bottom_nav_item">#9E9E9E</color>
+    <color name="bottom_nav_item_selected">#4CAF50</color>
+    <color name="divider">#2C2C2C</color>
+    <color name="gray">#9E9E9E</color>
+    <color name="green_light">#1B3A2A</color>
+    <color name="green_primary">#4CAF50</color>
+    <color name="primary_green">#4CAF50</color>
+    <color name="primary_green_dark">#2E7D32</color>
+    <color name="teal_200">#03DAC5</color>
+    <color name="teal_700">#03DAC5</color>
+    <color name="text_primary">#FFFFFF</color>
+    <color name="text_secondary">#BDBDBD</color>
+    <color name="white">#FFFFFF</color>
+    <style name="Theme.Client_app_20" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/green_primary</item>
+        <item name="colorPrimaryVariant">@color/primary_green_dark</item>
+        <item name="colorSecondary">@color/teal_700</item>
+
+        <item name="android:windowBackground">@color/background_dark</item>
+        <item name="android:statusBarColor">@color/background_dark</item>
+        <item name="android:navigationBarColor">@color/background_dark</item>
+
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+</resources>

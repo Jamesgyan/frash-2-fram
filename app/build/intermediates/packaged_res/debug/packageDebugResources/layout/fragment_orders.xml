@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background_light"
+    android:padding="16dp">
+
+    <!-- 🔥 LOGO (LEFT ALIGNED, NO BACKGROUND) -->
+    <ImageView
+        android:layout_width="140dp"
+        android:layout_height="48dp"
+        android:layout_marginBottom="20dp"
+        android:src="@drawable/f2s_logo"
+        android:contentDescription="App Logo"
+        android:scaleType="fitStart" />
+
+    <!-- DATE RANGE -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginBottom="16dp">
+
+        <TextView
+            android:id="@+id/tvDateRange"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/rounded_bg"
+            android:backgroundTint="@color/green_light"
+            android:drawablePadding="8dp"
+            android:padding="12dp"
+            android:text="Select From"
+            android:textColor="@color/primary_green"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/ic_calendar"
+            app:drawableTint="@color/primary_green" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="-"
+            android:paddingHorizontal="8dp"
+            android:textColor="@color/text_secondary" />
+
+        <TextView
+            android:id="@+id/tvToDateDisplay"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@drawable/rounded_bg"
+            android:backgroundTint="@color/green_light"
+            android:drawablePadding="8dp"
+            android:padding="12dp"
+            android:text="Select To"
+            android:textColor="@color/primary_green"
+            android:textSize="14sp"
+            app:drawableStartCompat="@drawable/ic_calendar"
+            app:drawableTint="@color/primary_green" />
+    </LinearLayout>
+
+    <!-- ORDERS LIST -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewOrders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+
+        <TextView
+            android:id="@+id/tvNoOrders"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="No orders found yet"
+            android:textColor="@color/text_secondary"
+            android:visibility="gone" />
+    </FrameLayout>
+
+</LinearLayout>

@@ -1,0 +1,382 @@
+[
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_banana3.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\banana3.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_fragment_invoice.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_invoice.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_launcher_background.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_launcher_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-xxxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-xxxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_circle_green_bg.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\circle_green_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_edit_text_background.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\edit_text_background.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_eye.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_eye.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_product_image.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\product_image.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-anydpi-v26\\ic_launcher_round.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_chevron_down.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_chevron_down.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_item_order.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\item_order.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-anydpi-v26\\ic_launcher.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_activity_shop_details.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_shop_details.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_arrow_right.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_arrow_right.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_quantity_selector_bg.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\quantity_selector_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_profile_placeholder.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_profile_placeholder.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_support.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_support.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_bottom_nav_item.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_bottom_nav_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_message.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_message.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_activity_profile_details.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_profile_details.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_palette.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_palette.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_fragment_cart.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_cart.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_fragment_payment.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_payment.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_logout.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_logout.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_bottom_sheet_product_info.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\bottom_sheet_product_info.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_image_placeholder.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_image_placeholder.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_status_dot.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\status_dot.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_farm_to_fresh.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\farm_to_fresh.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_circle_bg.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\circle_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-mdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-mdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_cart_green.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_cart_green.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_banana2.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\banana2.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_activity_login.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_login.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_fragment_profile.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_profile.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_light_green_rounded.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_light_green_rounded.xml"
+    },
+    {
+        "merged": "com.example.client_app_20.app-debug-57:/layout_item_order.xml.flat",
+        "source": "com.example.client_app_20.app-main-59:/layout/item_order.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-mdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-mdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-xhdpi_ic_launcher_foreground.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-xhdpi\\ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_banana_image.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\banana_image.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-xxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-xxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_otp_box.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_otp_box.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_quantity_pill.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_quantity_pill.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_activity_otp.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_otp.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_placeholder.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_placeholder.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-hdpi_ic_launcher_foreground.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-hdpi\\ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_date_button.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_date_button.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-xxhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-xxhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-xxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-xxhdpi\\ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_download.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_download.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_circle_indicator.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\circle_indicator.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_slider_bg.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\slider_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-xxxhdpi_ic_launcher_foreground.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-xxxhdpi\\ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\anim_shake.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\anim\\shake.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_fragment_orders.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_orders.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_banana1.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\banana1.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable-anydpi-v24_ic_launcher_foreground.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-pngs-53:\\drawable-anydpi-v24\\ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_calendar.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_calendar.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\menu_bottom_navigation_menu.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\menu\\bottom_navigation_menu.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_slider_thumb_bg.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\slider_thumb_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_orders.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_orders.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_input_mobile.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_input_mobile.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_rounded_bg.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\rounded_bg.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-xxxhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-xxxhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_input_rounded.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_input_rounded.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_activity_splash.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_splash.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_image_rounded.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_image_rounded.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_invoice.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_invoice.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-xhdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-xhdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_info.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_info.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_verifecation_08.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\verifecation_08.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_item_cart.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\item_cart.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-hdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-hdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_shop.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_shop.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_button_green.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_button_green.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_dark_mode.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_dark_mode.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_edit.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_edit.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\xml_network_security_config.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\xml\\network_security_config.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_profile.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_profile.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\color_bottom_nav_selector.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\color\\bottom_nav_selector.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_item_product.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\item_product.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_f2s_logo.png.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\f2s_logo.png"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-hdpi_ic_launcher_round.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-hdpi\\ic_launcher_round.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_activity_verification_pending.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\activity_verification_pending.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_settings.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_settings.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_call.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_call.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_notification.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_notification.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bg_light_green.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bg_light_green.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_ic_delete.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\ic_delete.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-mdpi_ic_launcher_foreground.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-mdpi\\ic_launcher_foreground.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\mipmap-xhdpi_ic_launcher.webp.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\mipmap-xhdpi\\ic_launcher.webp"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\drawable_bottom_nav_colors.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\drawable\\bottom_nav_colors.xml"
+    },
+    {
+        "merged": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-debug-57:\\layout_fragment_shop.xml.flat",
+        "source": "C:\\Users\\james\\.gradle\\daemon\\8.13\\com.example.client_app_20.app-main-59:\\layout\\fragment_shop.xml"
+    }
+]
